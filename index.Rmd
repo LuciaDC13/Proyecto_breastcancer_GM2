@@ -13,12 +13,3 @@ output:
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
-
-```{r descarga de datos, echo=FALSE}
-
-datos <- read.csv("METABRIC_RNA_Mutation.csv")
-
-head(datos, 10)
-
-```
-
