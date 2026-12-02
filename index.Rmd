@@ -23,6 +23,16 @@ El cáncer de mama es la **neoplasia maligna más frecuente en mujeres a nivel m
 
 Sin embargo, tumores con características clínicas aparentemente similares pueden evolucionar de forma muy distinta. La incorporación de análisis transcriptómicos masivos permitió establecer la clasificación intrínseca **PAM50**, que divide el cáncer de mama en subtipos moleculares diferenciados (**Luminal A**, **Luminal B**, **HER2-enriquecido**, **Basal-like** y **Normal-like**, ampliados posteriormente con el subtipo **Claudin-low**). Comprender cómo se relacionan estas firmas de expresión génica y las mutaciones somáticas con la evolución clínica de las pacientes es fundamental para avanzar hacia una oncología de precisión.
 
+<center>
+
+![Mamografía comparativa. (a)Mamografía de pecho normal, (b)Mamografía de paciente con cáncer](comparativa_mamograf.jpg)
+<center/>
+
+
+<br><br><br><br>
+
+
+
 
 
 ```{r datos, echo=FALSE, include=FALSE}
