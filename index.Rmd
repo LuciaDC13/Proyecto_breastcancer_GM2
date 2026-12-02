@@ -2,14 +2,66 @@
 title: "index"
 author: "Claudia Frías Cabello"
 date: "`r Sys.Date()`"
-output: 
-  github_document:
-    html_preview: FALSE
-  html_document:
-    toc: TRUE
-    number_sections: TRUE
+output: html_document
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+```{r datos, echo=FALSE, include=FALSE}
+
+datos <- read.csv("METABRIC_RNA_Mutation.csv")
+
+```
+
+
+```{r names, echo=FALSE, include=FALSE}
+names(datos)
+
+```
+<!-- Hemos tenido que usar la IA para darnos cuenta de que algunos marcadores no estaban en el datsset-->
+
+```{r select, echo= FALSE, include=FALSE}
+library(dplyr)
+
+metabric <- datos |>
+  select(
+    patient_id,
+    age_at_diagnosis,
+    tumor_size,
+    tumor_stage,
+    neoplasm_histologic_grade,
+    pam50_._claudin.low_subtype,
+    er_status,
+    pr_status,
+    her2_status,
+    chemotherapy,
+    hormone_therapy,
+    overall_survival_months,
+    overall_survival,
+    brca1,
+    tp53,
+    ccne1,
+    erbb2,
+    gata3,
+    tp53_mut,
+    pik3ca_mut)|> 
+  rename(subtipo = pam50_._claudin.low_subtype) |>
+  mutate(tp53_estado = ifelse(tp53_mut == "0", "Wild-Type", "Mutado"),
+    pik3ca_estado = ifelse(pik3ca_mut == "0", "Wild-Type", "Mutado"),
+    supervivencia_estado = ifelse(overall_survival == 1, "Viva", "Fallecida"),
+    subtipo = factor(subtipo, levels = c("LumA", "LumB", "Her2", "Basal", "claudin-low", "Normal")))
+
+```
+
+
+
+
+```{r primeras observaciones, echo=FALSE}
+
+knitr::kable(head(metabric, 10), caption = "Tabla 1. Diez primeras observaciones", align = "c")
+
 ```
