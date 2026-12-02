@@ -6,6 +6,7 @@ output:
   html_document:
     toc: TRUE
     number_sections: TRUE
+output: html_document
 ---
 ![](Logo_FacCiencias (1).png){width="10%" style="float:left;"}
 ![](Logo_UCO (1).png){width="8%" style="float:right;"}
@@ -13,6 +14,47 @@ output:
 <br><br><br><br><br><br>
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+```
+
+>Hipotesis : Receptores hormonales y expresión génica 
+Los subtípos moleculares del cáncer de mama presentan perfiles diferenciadoas de receptores hormonales y expresión génica, de manera que los tumores luminales muestran positividad para receptores de estrógenos y progesterona, mientras que los HER2-enriched presentan msyor positividad para HER2.
+
+>Variables del estudio: 
+
+
+```{r tabla-variables, echo=FALSE}
+library(knitr)
+
+variables <- data.frame(
+  Variable = c("PAM50", "Claudin-low", "ER_status", "PR_status",
+               "HER2_status", "BRCA1", "CCNE1", "ERBB2", "GATA3"),
+
+  Tipo = c("Cualitativa nominal", "Cualitativa nominal",
+           "Cualitativa dicotómica", "Cualitativa dicotómica",
+           "Cualitativa dicotómica", "Cuantitativa continua",
+           "Cuantitativa continua", "Cuantitativa continua",
+           "Cuantitativa continua"),
+
+  Descripcion = c(
+    "Clasificación molecular del tumor según PAM50.",
+    "Identificación del subtipo molecular Claudin-low.",
+    "Estado del receptor de estrógeno (positivo/negativo).",
+    "Estado del receptor de progesterona (positivo/negativo).",
+    "Estado del receptor HER2 (positivo/negativo).",
+    "Nivel de expresión del gen BRCA1.",
+    "Nivel de expresión del gen CCNE1.",
+    "Nivel de expresión del gen ERBB2.",
+    "Nivel de expresión del gen GATA3."
+  )
+)
+
+kable(
+  variables,
+  caption = "Descripción y clasificación de las variables del estudio",
+  col.names = c("Variable", "Tipo de variable", "Descripción"),
+  align = c("l", "l", "l"),
+  booktabs = TRUE
+)
 ```
 
 # Introducción e hipótesis
