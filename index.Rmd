@@ -8,7 +8,10 @@ output:
     number_sections: TRUE
 output: html_document
 ---
+![](Logo_FacCiencias (1).png){width="10%" style="float:left;"}
+![](Logo_UCO (1).png){width="8%" style="float:right;"}
 
+<br><br><br><br><br><br>
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
@@ -54,6 +57,13 @@ kable(
 )
 ```
 
+# Introducción e hipótesis
+
+## Contexto biológico: heterogeneidad del cáncer de mama
+
+El cáncer de mama es la **neoplasia maligna más frecuente en mujeres a nivel mundial** y presenta una elevada heterogeneidad clínica y molecular. Tradicionalmente, su clasificación y pronóstico se han basado en parámetros histopatológicos (tamaño tumoral, grado histológico y afectación ganglionar) junto con la detección inmunohistoquímica de tres receptores clave: el receptor de estrógenos (**ER**), el receptor de progesterona (**PR**) y el receptor del factor de crecimiento epidérmico humano 2 (**HER2**).
+
+Sin embargo, tumores con características clínicas aparentemente similares pueden evolucionar de forma muy distinta. La incorporación de análisis transcriptómicos masivos permitió establecer la clasificación intrínseca **PAM50**, que divide el cáncer de mama en subtipos moleculares diferenciados (**Luminal A**, **Luminal B**, **HER2-enriquecido**, **Basal-like** y **Normal-like**, ampliados posteriormente con el subtipo **Claudin-low**). Comprender cómo se relacionan estas firmas de expresión génica y las mutaciones somáticas con la evolución clínica de las pacientes es fundamental para avanzar hacia una oncología de precisión.
 
 
 
