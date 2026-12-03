@@ -6,58 +6,19 @@ output:
   html_document:
     toc: TRUE
     number_sections: TRUE
-output: html_document
 ---
 ![](Logo_FacCiencias (1).png){width="10%" style="float:left;"}
 ![](Logo_UCO (1).png){width="8%" style="float:right;"}
 
 <br><br><br><br><br><br>
+
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
->Hipotesis : Receptores hormonales y expresión génica 
-Los subtípos moleculares del cáncer de mama presentan perfiles diferenciadoas de receptores hormonales y expresión génica, de manera que los tumores luminales muestran positividad para receptores de estrógenos y progesterona, mientras que los HER2-enriched presentan msyor positividad para HER2.
 
->Variables del estudio: 
-
-
-```{r tabla-variables, echo=FALSE}
-library(knitr)
-
-variables <- data.frame(
-  Variable = c("PAM50", "Claudin-low", "ER_status", "PR_status",
-               "HER2_status", "BRCA1", "CCNE1", "ERBB2", "GATA3"),
-
-  Tipo = c("Cualitativa nominal", "Cualitativa nominal",
-           "Cualitativa dicotómica", "Cualitativa dicotómica",
-           "Cualitativa dicotómica", "Cuantitativa continua",
-           "Cuantitativa continua", "Cuantitativa continua",
-           "Cuantitativa continua"),
-
-  Descripcion = c(
-    "Clasificación molecular del tumor según PAM50.",
-    "Identificación del subtipo molecular Claudin-low.",
-    "Estado del receptor de estrógeno (positivo/negativo).",
-    "Estado del receptor de progesterona (positivo/negativo).",
-    "Estado del receptor HER2 (positivo/negativo).",
-    "Nivel de expresión del gen BRCA1.",
-    "Nivel de expresión del gen CCNE1.",
-    "Nivel de expresión del gen ERBB2.",
-    "Nivel de expresión del gen GATA3."
-  )
-)
-
-kable(
-  variables,
-  caption = "Descripción y clasificación de las variables del estudio",
-  col.names = c("Variable", "Tipo de variable", "Descripción"),
-  align = c("l", "l", "l"),
-  booktabs = TRUE
-)
-```
-
-# Introducción e hipótesis
+# Introducción 
 
 ## Contexto biológico: heterogeneidad del cáncer de mama
 
@@ -77,30 +38,43 @@ Sin embargo, tumores con características clínicas aparentemente similares pued
 
 
 
-```{r datos, echo=FALSE, include=FALSE}
+```{r datos1, echo=FALSE, include=FALSE}
 
-datos <- read.csv("METABRIC_RNA_Mutation.csv")
+Datos <- read.csv("METABRIC_RNA_Mutation.csv")
 
 ```
 
 
 ```{r names, echo=FALSE, include=FALSE}
-names(datos)
+names(Datos)
+
 
 ```
 <!-- Hemos tenido que usar la IA para darnos cuenta de que algunos marcadores no estaban en el datsset-->
 
+
+
+```{r cambiar_nombre, echo=FALSE, include=FALSE}
+library(dplyr)
+
+Datos <- Datos |> 
+  rename(Subtipo = pam50_._claudin.low_subtype) 
+
+
+```
+
+
 ```{r select, echo= FALSE, include=FALSE}
 library(dplyr)
 
-metabric <- datos |>
+Datos <- Datos |>
   select(
     patient_id,
     age_at_diagnosis,
     tumor_size,
     tumor_stage,
     neoplasm_histologic_grade,
-    pam50_._claudin.low_subtype,
+    Subtipo,
     er_status,
     pr_status,
     her2_status,
@@ -115,19 +89,165 @@ metabric <- datos |>
     gata3,
     tp53_mut,
     pik3ca_mut)|> 
-  rename(subtipo = pam50_._claudin.low_subtype) |>
   mutate(tp53_estado = ifelse(tp53_mut == "0", "Wild-Type", "Mutado"),
     pik3ca_estado = ifelse(pik3ca_mut == "0", "Wild-Type", "Mutado"),
     supervivencia_estado = ifelse(overall_survival == 1, "Viva", "Fallecida"),
-    subtipo = factor(subtipo, levels = c("LumA", "LumB", "Her2", "Basal", "claudin-low", "Normal")))
+    Subtipo = factor(Subtipo, levels = c("LumA", "LumB", "Her2", "Basal", "claudin-low", "Normal")))
 
 ```
-
 
 
 
 ```{r primeras observaciones, echo=FALSE}
 
-knitr::kable(head(metabric, 10), caption = "Tabla 1. Diez primeras observaciones", align = "c")
+knitr::kable(head(Datos, 10), caption = "Tabla 1. Diez primeras observaciones", align = "c")
 
 ```
+
+
+# Análisis e hipótesis
+
+## Hipótesis 2: 
+
+Receptores hormonales y expresión génica 
+Los subtípos moleculares del cáncer de mama presentan perfiles diferenciadoas de receptores hormonales y expresión génica, de manera que los tumores luminales muestran positividad para receptores de estrógenos y progesterona, mientras que los HER2-enriched presentan msyor positividad para HER2.
+
+- Variables del estudio: 
+
+
+```{r tabla-variables, echo=FALSE, include=TRUE, fig.align='center'}
+library(knitr)
+
+variables <- data.frame(
+  Variable = c("PAM50", "Claudin-low", "ER_status", "PR_status",
+               "HER2_status", "BRCA1", "CCNE1", "ERBB2", "GATA3"),
+
+  Tipo = c("Cualitativa nominal", "Cualitativa nominal",
+           "Cualitativa binaria", "Cualitativa binaria",
+           "Cualitativa binaria", "Cuantitativa continua",
+           "Cuantitativa continua", "Cuantitativa continua",
+           "Cuantitativa continua"),
+
+  Descripcion = c(
+    "Clasificación molecular del tumor según PAM50.",
+    "Identificación del subtipo molecular Claudin-low.",
+    "Estado del receptor de estrógeno (positivo/negativo).",
+    "Estado del receptor de progesterona (positivo/negativo).",
+    "Estado del receptor HER2 (positivo/negativo).",
+    "Nivel de expresión del gen BRCA1.",
+    "Nivel de expresión del gen CCNE1.",
+    "Nivel de expresión del gen ERBB2.",
+    "Nivel de expresión del gen GATA3."
+  )
+)
+
+kable(
+  variables,
+  caption = "Tabla 3. Descripción y clasificación de las variables seleccionadas en esta hipótesis.",
+  col.names = c("Variable", "Tipo de variable", "Descripción"),
+  align = 'c',
+  booktabs = TRUE)
+```
+
+
+
+
+## Hipótesis 3:
+
+[La frecuencia de mutaciones en **TP53** y **PIK3CA** varía según el subtipo molecular del cáncer de mama: las mutaciones en TP53 son más frecuentes en los tumores **Basal-like** y **HER2-enriched**, mientras que las mutaciones en PIK3CA predominan en los subtipos **Luminal A** y **Luminal B**.]{style="font-size:15px"}
+
+---
+
+
+
+<!-- Cambio el nombre de una de mis variables -->
+
+```{r echo=FALSE}
+Datos <- Datos |> 
+  rename(ID_Paciente=patient_id)
+```
+
+
+
+<!--  Selecciono mis 4 variables del dataset completo -->
+```{r echo=FALSE}
+Datos_Hipotesis_3 <- Datos |>
+  select(ID_Paciente, Subtipo, tp53_mut, pik3ca_mut)
+```
+
+
+
+<!-- Para convertir mis variables en una tabla -->
+```{r echo=FALSE}
+Variables_seleccionadas <- as.data.frame(names(Datos_Hipotesis_3))
+```
+
+
+<!--  Muestro mi tabla de variables -->
+```{r echo=FALSE, include=FALSE}
+knitr::kable(Variables_seleccionadas, align = 'c', caption = "Tabla 3. Variables seleccionadas en esta hipótesis.")
+```
+
+
+
+<!-- intento de tabla diferente -->
+
+
+
+```{r echo=FALSE, include=TRUE}
+library(knitr)
+library(ggplot2)
+library(dplyr)
+
+Variables <- data.frame(Variable = c("ID_paciente", "Subtipo", "tp53_mut", "pik3ca_mut"),
+
+Tipo = c("Identificadora", "Cualitativa nominal", "Cualitativa dicotómica", "Cualitativa dicotómica"),
+
+Descripción = c("Identificador único de cada paciente.", "Clasificación del subtipo molecular del tumor.", "Presencia o ausencia de mutaciones en el gen TP53.", "Presencia o ausencia de mutaciones en el gen PIK3CA."))
+
+kable(Variables, caption = "Tabla 4. Descripción y clasificación de las variables seleccionadas en esta hipótesis", col.names = c("Variable", "Tipo de variable", "Descripción"), align = 'c')
+
+```
+
+## Hipótesis 4: 
+
+Las pacientes con tumores de subtipos Basal-like y HER2-enriched, mayor tamaño tumoral y estadio más avanzado presentan una menor supervivencia global y una mayor proporción de fallecimientos que las pacientes con tumores luminales. 
+
+
+
+
+```{r seleccionar variables, echo=FALSE, include=FALSE}
+
+```{r echo=FALSE, include=TRUE}
+library(knitr)
+
+Variables_H4 <- data.frame(
+  Variable = c("Subtipo", "tumor_size", "tumor_stage", "chemotherapy", 
+               "hormone_therapy", "overall_survival_months", 
+               "overall_survival", "tp53_mut"),
+  
+  Tipo = c("Cualitativa nominal", "Cuantitativa continua", "Cualitativa ordinal", 
+           "Cualitativa dicotómica", "Cualitativa dicotómica", 
+           "Cuantitativa continua", "Cualitativa dicotómica", 
+           "Cualitativa dicotómica"),
+  
+  Descripción = c("Clasificación del subtipo molecular del tumor (PAM50).",
+                  "Tamaño del tumor primario medido en milímetros (mm).",
+                  "Estadio clínico del tumor (0 a 4) según su extensión.",
+                  "Indica si la paciente recibió tratamiento con quimioterapia (1) o no (0).",
+                  "Indica si la paciente recibió terapia hormonal (1) o no (0).",
+                  "Tiempo de supervivencia global en meses desde el diagnóstico hasta el último seguimiento o fallecimiento.",
+                  "Estado vital al final del seguimiento (1 = viva, 0 = fallecida).",
+                  "Presencia o ausencia de mutaciones somáticas en el gen TP53.")
+)
+
+kable(Variables_H4, 
+      caption = "Tabla 5. Descripción y clasificación de las variables seleccionadas en esta hipótesis.", 
+      col.names = c("Variable", "Tipo de variable", "Descripción"), 
+      align = 'c')
+
+```
+
+
+
+
