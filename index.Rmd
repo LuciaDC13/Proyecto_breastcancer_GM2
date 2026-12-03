@@ -1,6 +1,6 @@
 ---
 title: "index"
-author: "Claudia Frías Cabello"
+author: "Claudia Frías Cabello , María Mateos Guerra, María Pérez-Borbujo Mohedo y Lucía Dominguez Chamizo"
 date: "`r Sys.Date()`"
 output: 
   html_document:
@@ -64,6 +64,9 @@ Datos <- Datos |>
 ```
 
 
+
+
+
 ```{r select, echo= FALSE, include=FALSE}
 library(dplyr)
 
@@ -103,6 +106,88 @@ Datos <- Datos |>
 knitr::kable(head(Datos, 10), caption = "Tabla 1. Diez primeras observaciones", align = "c")
 
 ```
+
+
+
+
+## Hipotesis 1 
+
+Los subtipos moleculares **Basal-like** y **HER2-enriched** presentan características tumorales de mayor agresividad que los subtipos **Luminal A** y **Luminal B**, manifestadas en un mayor tamaño tumoral, estadio más avanzado y grado histológico más elevado.
+
+Con esto queremos comprobar si existen diferencias en la agresividad del cáncer de mama dependiendo del subtipo molecular.
+
+Para ello, dividimos los subtipos en dos grupos:
+
+- Grupo 1: **Basal-like** y **HER2-enriched** (los que planteamos como más agresivos).
+- Grupo 2: **Luminal A** y **Luminal B** (los que planteamos como menos agresivos).
+Después vamos a comparar las características tumorales de ambos grupos.
+
+Para esta primera hipótesis hemos tenido en cuenta las siguientes variables : 
+
+
+
+```{r echo=FALSE}
+library(knitr)
+
+variables <- data.frame(
+  Variable = c("Subtipo", "age_at_diagnosis", "tumor_size", "tumor_stage", "neoplasm_histologic_grade"
+              ),
+
+  Tipo = c("Cualitativa nominal", "Cuantitativa",
+           "Cuantitativa", "Cualitativa ordinal","Cualitativa ordinal"),
+  Descripcion = c(
+    "Clasificación molecular del tumor según PAM50.",
+    "Permite describir las características demográficas de las pacientes.",
+    "Permite evaluar las dimensiones del tumor primario.",
+    "Proporciona información sobre la extensión de la enfermedad en el momento del diagnóstico.",
+    "permite valorar el grado de diferenciación celular y aproximarse a la agresividad biológica del tumor."
+
+  )
+)
+kable(
+  variables,
+  caption = "Descripción y clasificación de las variables del estudio",
+  col.names = c("Variable", "Tipo de variable", "Descripción"),
+  align = c("l", "l", "l"),
+  booktabs = TRUE
+)
+```
+
+
+
+
+
+**Características clínicas y anatomopatológicas**
+
+
+
+```{r seleccion-de-variables, echo=FALSE, message=FALSE,warning=FALSE}
+
+datos_seleccionados <- Datos %>% 
+  select(
+    subtipo_molecular = `Subtipo`,
+    edad = age_at_diagnosis, 
+    tamaño_tumoral = tumor_size, 
+    estadio_tumoral = tumor_stage,
+    grado_histologico = neoplasm_histologic_grade
+  )
+```
+
+
+
+
+Tabla con variables seleccionadas 
+
+```{r tabla-datos-seleccionados, echo=FALSE}
+kable(
+  head(datos_seleccionados, 10),
+  caption = "Tabla 1. Caracteristicas clínicas y anatomopatológicas de los primeros 10 pacientes"
+)
+```
+
+
+
+
 
 
 # Análisis e hipótesis
