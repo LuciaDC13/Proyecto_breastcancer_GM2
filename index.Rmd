@@ -7,8 +7,13 @@ output:
     toc: TRUE
     number_sections: TRUE
 ---
+
 ![](Logo_FacCiencias (1).png){width="10%" style="float:left;"}
 ![](Logo_UCO (1).png){width="8%" style="float:right;"}
+
+
+
+
 
 <br><br><br><br><br><br>
 
@@ -126,6 +131,7 @@ Para esta primera hipótesis hemos tenido en cuenta las siguientes variables :
 
 
 
+
 ```{r echo=FALSE}
 library(knitr)
 
@@ -157,6 +163,9 @@ kable(
 
 
 
+
+
+
 **Características clínicas y anatomopatológicas**
 
 
@@ -164,6 +173,7 @@ kable(
 ```{r seleccion-de-variables, echo=FALSE, message=FALSE,warning=FALSE}
 
 datos_seleccionados <- Datos %>% 
+  filter(Subtipo %in% c("Basal", "Her2", "LumA", "LumB")) %>% 
   select(
     subtipo_molecular = `Subtipo`,
     edad = age_at_diagnosis, 
@@ -172,7 +182,6 @@ datos_seleccionados <- Datos %>%
     grado_histologico = neoplasm_histologic_grade
   )
 ```
-
 
 
 
@@ -186,6 +195,242 @@ kable(
 ```
 
 
+### Análisis de las variables
+
+**Cálculo de la media y la mediana**
+
+
+
+```{r}
+# Media de la edad
+mean(datos_seleccionados$edad, na.rm = TRUE)
+
+# Mediana de la edad
+median(datos_seleccionados$edad, na.rm = TRUE)
+
+# Media del tamaño tumoral
+mean(datos_seleccionados$tamaño_tumoral, na.rm = TRUE)
+
+# Mediana del tamaño tumoral
+median(datos_seleccionados$tamaño_tumoral, na.rm = TRUE)
+```
+
+
+La muestra está formada por `r nrow(datos_seleccionados)` pacientes.
+
+**Interpretación de los resultados de las medias y medianas:**
+
+La edad media de las pacientes es de 61,92 años, mientras que la mediana es de 62,84 años. En cuanto al tamaño tumoral, se obtiene una media de 26,39 y una mediana de 23. La media del tamaño tumoral es ligeramente superior a la mediana, lo que podría indicar cierta asimetría hacia valores más elevados, posiblemente debido a la presencia de algunos tumores de mayor tamaño.
+
+
+**T-Test:**
+
+Grupo 1: Basal + HER2.
+Grupo 2: Luminal A + Luminal B.
+Variable cuantitativa: tamaño_tumoral.
+
+Queremos comprobar si el tamaño medio de los tumores es diferente entre ambos grupos.
+
+**H0**: No existen diferencias en el tamaño tumoral medio entre los grupos Basal+HER2 y Luminal.
+
+**H1**: Existen diferencias en el tamaño tumoral medio entre ambos grupos.
+
+
+```{r echo=FALSE}
+test_tumoral <- t.test(
+  tamaño_tumoral ~ ifelse(
+    subtipo_molecular %in% c("Basal", "Her2"),
+    "Basal_HER2",
+    "Luminal"
+  ),
+  data = datos_seleccionados
+)
+```
+
+
+El p-valor obtenido es `r (test_tumoral$p.value)`.
+
+El p-valor obtenido en la prueba t es `r test_tumoral$p.value`.
+Como el p-valor es `r ifelse(test_tumoral$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_tumoral$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
+
+Por tanto , `r ifelse (test_tumoral$p.value  < 0.05 , "existen diferencias estadisticamente significativas" , "no existen diferencias significativas")` en el tamaño tumoral medio entre ambos grupos.
+El grupo Basal-like + HER2-enriched presenta un tamaño tumoral medio superior al grupo Luminal A + Luminal B.
+
+
+
+
+**Chi-cuadrado para el estadio tumoral**
+
+- Grupo 1: Basal-like + HER2-enriched.
+
+- Grupo 2: Luminal A + Luminal B
+
+**H0**: No existe asociación entre el grupo de subtipo molecular y el estadio tumoral.
+
+**H1**: Existe asociación entre el grupo de subtipo molecular y el estadio tumoral.
+
+
+```{r chi-estadio, echo=FALSE}
+library(dplyr)
+
+tabla_estadio <- datos_seleccionados %>%
+  mutate(
+    grupo_comparacion = ifelse(
+      subtipo_molecular %in% c("Basal", "Her2"),
+      "Basal_HER2",
+      "Luminal"
+    )
+  ) %>%
+  select(grupo_comparacion, estadio_tumoral) %>%
+  filter(!is.na(estadio_tumoral)) %>%
+  table()
+
+tabla_estadio
+
+```
+
+
+
+
+Ahora realizamos el contraste: 
+
+
+```{r test-estadio, echo=FALSE}
+chisq.test(tabla_estadio)
+```
+
+Chi cuadrado : Grado histológico 
+
+
+```{r chi-grado, echo=FALSE}
+tabla_grado <- datos_seleccionados %>%
+  mutate(
+    grupo_comparacion = ifelse(
+      subtipo_molecular %in% c("Basal", "Her2"),
+      "Basal_HER2",
+      "Luminal"
+    )
+  ) %>%
+  select(grupo_comparacion, grado_histologico) %>%
+  filter(!is.na(grado_histologico)) %>%
+  table()
+
+tabla_grado
+```
+
+
+```{r}
+test_estadio <- chisq.test(tabla_estadio)
+test_grado <- chisq.test(tabla_grado)
+```
+
+
+**Interpretación de los resultado:**
+
+
+
+En ambos contrastes utilizamos un nivel de significación de 0,05.
+
+**Relacion entre el subtipo molecular y el estadio tumoral:**
+
+El p-valor obtenido es `r (test_estadio$p.value)`.
+
+El p-valor obtenido en la prueba chi-cuadrado es `r test_estadio$p.value`.
+Como el p-valor es `r ifelse(test_estadio$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_estadio$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
+
+Por tanto , `r ifelse (test_estadio$p.value  < 0.05 , "existe asociación" , "no existen asociación")` entre el subtipo molecular y el estadio tumoral.
+
+
+**Relacion entre el subtipo molecular y el grado histológico:**
+
+El p-valor obtenido es `r (test_grado$p.value)`.
+
+El p-valor obtenido en la prueba chi-cuadrado es `r test_grado$p.value`.
+Como el p-valor es `r ifelse(test_grado$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_grado$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
+
+Por tanto , `r ifelse (test_grado$p.value  < 0.05 , "existe asociación" , "no existe asociación")` entre el subtipo molecular y el grado histológico.
+
+
+
+
+
+
+### Gráfico
+
+
+
+```{r echo=FALSE}
+library(ggplot2)
+library(dplyr)
+
+datos_seleccionados <- datos_seleccionados %>%
+  mutate(
+    grupo = ifelse(
+      subtipo_molecular %in% c("Basal", "Her2"),
+      "Basal-like + HER2-enriched",
+      "Luminal A + Luminal B"
+    )
+  )
+```
+
+
+Gráfico 1.Tamaño tumoral según el grupo molecular
+
+
+```{r echo=FALSE}
+ggplot(datos_seleccionados, 
+       aes(x = grupo, y = tamaño_tumoral, fill = grupo)) +
+  geom_boxplot(alpha = 0.6, outlier.shape = NA) +
+  geom_jitter(width = 0.15, alpha = 0.3, size = 1.5) +
+  labs(
+    title = "Tamaño tumoral según grupo molecular",
+    x = "Grupo molecular",
+    y = "Tamaño tumoral"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+
+Gráfico 2.Edad diagnóstico según el grupo molecular 
+
+```{r echo=FALSE}
+ggplot(
+  datos_seleccionados,
+  aes(x = grupo, y = edad, fill = grupo)
+) +
+  geom_boxplot(alpha = 0.6, na.rm = TRUE) +
+  geom_jitter(width = 0.15, alpha = 0.3, size = 1.5, na.rm = TRUE) +
+  labs(
+    title = "Edad al diagnóstico según grupo molecular",
+    x = "Grupo molecular",
+    y = "Edad al diagnóstico (años)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+
+
+
+**Conclusión de la hipótesis 1: Diferencias en la agresividad tumoral según el subtipo molecular**
+
+El objetivo de esta hipótesis era determinar si los subtipos moleculares Basal-like y HER2-enriched presentan características tumorales asociadas a una mayor agresividad en comparación con los subtipos Luminal A y Luminal B.
+
+Para ello, dividimos los subtipos moleculares en dos grupos y se analizaron diferentes características clínicas y anatomopatológicas: el tamaño tumoral, el estadio tumoral y el grado histológico.
+
+En primer lugar, se comparó el tamaño tumoral medio mediante una prueba t de Student. Los resultados mostraron que si existen diferencias estadisticamente significativas entre ambos grupos. Además, el grupo Basal-like y HER2-enriched presentó un tamaño tumoral medio superior al del grupo Luminal.
+
+En segundo lugar, se estudió la relación entre el grupo molecular y el estadio tumoral mediante la prueba chi-cuadrado. Los resultados indicaron que existe una asociación estadísticamente significativa entre ambas variables.
+
+Por último, se analizó la relación entre el grupo molecular y el grado histológico, obteniéndose que existe una asociación estadísticamente significativa.
+
+En conjunto, los resultados obtenidos respaldan nuestra hipótesis inicial, ya que el grupo formado por los subtipos **Basal-like** y **HER2-enriched** presenta características tumorales asociadas a una **mayor agresividad** en comparación con el grupo **Luminal A** y **Luminal B**. En concreto, este grupo muestra un tamaño tumoral medio superior y existen diferencias estadísticamente significativas en la distribución del estadio tumoral y del grado histológico entre ambos grupos. Por tanto, los resultados sugieren una asociación entre el subtipo molecular y determinadas características relacionadas con la agresividad tumoral.
+
+Por lo tanto, es importante señalar que estas variables representan características clínicas y anatomopatológicas relacionadas con la agresividad tumoral, pero no permiten medir directamente el comportamiento biológico o el pronóstico de la enfermedad.
+
+
+
 
 
 
@@ -196,6 +441,9 @@ kable(
 
 Receptores hormonales y expresión génica 
 Los subtípos moleculares del cáncer de mama presentan perfiles diferenciadoas de receptores hormonales y expresión génica, de manera que los tumores luminales muestran positividad para receptores de estrógenos y progesterona, mientras que los HER2-enriched presentan msyor positividad para HER2.
+```{r}
+
+```
 
 - Variables del estudio: 
 
