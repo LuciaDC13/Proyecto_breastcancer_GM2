@@ -14,7 +14,7 @@ output:
 
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 ```
 
 
@@ -218,7 +218,6 @@ Las pacientes con tumores de subtipos Basal-like y HER2-enriched, mayor tamaño 
 
 ```{r seleccionar variables, echo=FALSE, include=FALSE}
 
-```{r echo=FALSE, include=TRUE}
 library(knitr)
 
 Variables_H4 <- data.frame(
@@ -249,5 +248,153 @@ kable(Variables_H4,
 ```
 
 
+### Estudio realizado: 
 
+```{r preparacion de variables especificas para mi parte, echo=FALSE, include=FALSE}
+
+datos_p4 <- Datos |> 
+  filter(!is.na(overall_survival_months),
+         !is.na(overall_survival),
+         !is.na(Subtipo)) |> 
+  mutate(
+    grupo_subtipo = ifelse(Subtipo %in% c("Basal", "Her2"), "Basal/HER2",
+                    ifelse(Subtipo %in% c("LumA", "LumB"), "Luminal", NA)),
+    tamano_cat = ifelse(tumor_size > 20, "Grande (>20mm)", "Pequeño (<=20mm)"),
+    estadio_cat = ifelse(tumor_stage %in% c(3, 4), "Avanzado (III-IV)", "Temprano (I-II)")
+  )
+
+```
+
+```{r estadística descriptiva, echo=FALSE, include=FALSE}
+
+
+datos_p4 %>%
+  group_by(Subtipo) %>%
+  summarise(
+    n = n(),
+    media_meses = mean(overall_survival_months, na.rm = TRUE),
+    mediana_meses = median(overall_survival_months, na.rm = TRUE)
+  )
+
+datos_p4 %>%
+  filter(!is.na(grupo_subtipo)) %>%
+  group_by(grupo_subtipo) %>%
+  summarise(
+    n = n(),
+    media_meses = mean(overall_survival_months, na.rm = TRUE),
+    mediana_meses = median(overall_survival_months, na.rm = TRUE)
+  )
+
+datos_p4 %>%
+  group_by(chemotherapy, hormone_therapy) %>%
+  summarise(
+    n = n(),
+    media_meses = mean(overall_survival_months, na.rm = TRUE),
+    mediana_meses = median(overall_survival_months, na.rm = TRUE)
+  )
+
+```
+
+
+
+
+```{r comparación de supervivencia, echo=FALSE}
+
+t.test(overall_survival_months ~ grupo_subtipo, data = datos_p4)
+t.test(overall_survival_months ~ tamano_cat, data = datos_p4)
+t.test(overall_survival_months ~ estadio_cat, data = datos_p4)
+t.test(overall_survival_months ~ chemotherapy, data = datos_p4)
+t.test(overall_survival_months ~ hormone_therapy, data = datos_p4)
+t.test(overall_survival_months ~ tp53_estado, data = datos_p4)
+
+```
+
+
+```{r boxplots_supervivencia, fig.show="hold", out.width="50%", warning=FALSE, message=FALSE, echo=FALSE}
+library(ggplot2)
+
+ggplot(datos_p4, aes(x = Subtipo, y = overall_survival_months, fill = Subtipo))+
+  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
+  geom_jitter(width = 0.2, alpha = 0.3, size = 1) +
+  labs(title = "Por subtipo molecular", x = "Subtipo PAM50", y = "Meses") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+ggplot(filter(datos_p4, !is.na(grupo_subtipo)),
+       aes(x = grupo_subtipo, y = overall_survival_months, fill = grupo_subtipo)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
+  geom_jitter(width = 0.2, alpha = 0.3, size = 1) +
+  labs(title = "Basal/HER2 vs Luminal", x = "Grupo", y = "Meses") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+ggplot(filter(datos_p4, !is.na(estadio_cat)),
+       aes(x = estadio_cat, y = overall_survival_months, fill = estadio_cat)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
+  geom_jitter(width = 0.2, alpha = 0.3, size = 1) +
+  labs(title = "Según estadio tumoral", x = "Estadio", y = "Meses") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+ggplot(filter(datos_p4, !is.na(chemotherapy)),
+       aes(x = factor(chemotherapy), y = overall_survival_months, fill = factor(chemotherapy))) +
+  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
+  geom_jitter(width = 0.2, alpha = 0.3, size = 1) +
+  labs(title = "Según quimioterapia", x = "Quimioterapia (0 = No, 1 = Sí)", y = "Meses") +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+
+```{r proporción de fallecimientos, echo=FALSE}
+
+tabla_subtipo <- table(datos_p4$grupo_subtipo, datos_p4$supervivencia_estado)
+tabla_subtipo
+chisq.test(tabla_subtipo)
+
+tabla_todos <- table(datos_p4$Subtipo, datos_p4$supervivencia_estado)
+tabla_todos
+chisq.test(tabla_todos)
+
+tabla_estadio <- table(datos_p4$tumor_stage, datos_p4$supervivencia_estado)
+tabla_estadio
+chisq.test(tabla_estadio)
+
+tabla_tamano <- table(datos_p4$tamano_cat, datos_p4$supervivencia_estado)
+tabla_tamano
+chisq.test(tabla_tamano)
+
+tabla_quimio <- table(datos_p4$chemotherapy, datos_p4$supervivencia_estado)
+tabla_quimio
+chisq.test(tabla_quimio)
+
+tabla_hormona <- table(datos_p4$hormone_therapy, datos_p4$supervivencia_estado)
+tabla_hormona
+chisq.test(tabla_hormona)
+
+```
+
+
+
+<!-- Como confirmamos en el glimpse que en overall_survival 1 = Viva y 0 = Fallecida, en este modelo un coeficiente positivo indica mayor probabilidad de seguir viva, y un coeficiente negativo (o Odds Ratio < 1) indica mayor probabilidad de fallecimiento:--> 
+
+
+
+```{r chisq.test, echo=FALSE}
+datos_modelo <- datos_p4 %>%
+  filter(!is.na(grupo_subtipo),
+         !is.na(tumor_size),
+         !is.na(tumor_stage),
+         !is.na(chemotherapy),
+         !is.na(hormone_therapy),
+         !is.na(tp53_estado))
+
+modelo_log <- glm(overall_survival ~ grupo_subtipo + tumor_size + tumor_stage +
+                    chemotherapy + hormone_therapy + tp53_estado,
+                  data = datos_modelo,
+                  family = binomial)
+
+summary(modelo_log)
+exp(coef(modelo_log))
+```
 
