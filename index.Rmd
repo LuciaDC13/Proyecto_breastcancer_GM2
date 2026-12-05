@@ -209,6 +209,195 @@ kable(Variables, caption = "Tabla 4. Descripción y clasificación de las variab
 
 ```
 
+
+```{r echo=FALSE}
+library(knitr)
+library(ggplot2)
+library(dplyr)
+```
+
+- **Hipótesis nula (H0)**: no existe asociación entre la presencia de mutaciones en TP53 o PIK3CA y el subtipo molecular del cáncer de mama.
+
+- **Hipótesis alternativa (H1)**: existe asociación entre la presencia de mutaciones en TP53 o PIK3CA y el subtipo molecular del cáncer de mama.
+
+---
+
+
+<!-- Transformo las mutaciones en variables binarias -->
+
+```{r echo=FALSE, include=FALSE}
+Datos_Hipotesis_3$tp53_mut <- ifelse(Datos_Hipotesis_3$tp53_mut == "0", "Ausencia_mut", "Presencia_mut")
+
+Datos_Hipotesis_3$pik3ca_mut <- ifelse(Datos_Hipotesis_3$pik3ca_mut == "0", "Ausencia_mut", "Presencia_mut") 
+
+# comprobamos que se hayan cambiado las variables
+head(Datos_Hipotesis_3)
+
+# vemos si hay variables sin datos
+colSums(is.na(Datos_Hipotesis_3))
+# nos aparece que en la variable 'Subtipo', hay 6 datos (pacientes) sin valores, sin subtipo. Por tanto, no trabajaremos con esos 6 datos y basaremos la hipótesis en 1.898 pacientes en lugar de 1.904.
+# Eliminamos los valores vacíos
+Datos_Hipotesis_3 <- na.omit(Datos_Hipotesis_3)
+
+
+nrow(Datos_Hipotesis_3)
+```
+
+
+
+
+### Frecuencia de mutaciones
+<!-- Estos resultados permiten conocer cuántos pacientes presentan mutaciones en cada gen y qué porcentaje relativo representan respecto al total. -->
+
+#### Frecuencia de mutaciones en TP53
+```{r echo=FALSE, include=FALSE}
+table(Datos_Hipotesis_3$tp53_mut)
+
+# frecuencias relativas, en %. Round redondea los resultados a 2 decimales. Prop.table convierte los recuentos en proporciones decimales. Se usó la IA en este chunk.
+round(prop.table(table(Datos_Hipotesis_3$tp53_mut))*100,2)
+
+```
+- `r sum(Datos_Hipotesis_3$tp53_mut == "Ausencia_mut")` pacientes no presentaron mutación de este gen, un `r round(prop.table(table(Datos_Hipotesis_3$tp53_mut))*100,2)["Ausencia_mut"]` % del total de pacientes.
+
+- Un total de `r sum(Datos_Hipotesis_3$tp53_mut == "Presencia_mut")` pacientes presentaron mutación de este gen, un `r round(prop.table(table(Datos_Hipotesis_3$tp53_mut))*100,2)["Presencia_mut"]` % del total de pacientes.
+
+
+
+#### Frecuencia de mutaciones en PIK3CA
+```{r echo=FALSE, include=FALSE}
+table(Datos_Hipotesis_3$pik3ca_mut)
+
+round(prop.table(table(Datos_Hipotesis_3$pik3ca_mut))*100,2)
+
+```
+
+- `r sum(Datos_Hipotesis_3$pik3ca_mut == "Ausencia_mut")` pacientes no presentaron mutación de este gen, un `r round(prop.table(table(Datos_Hipotesis_3$pik3ca_mut))*100,2)["Ausencia_mut"]` % del total de pacientes. 
+
+- `r sum(Datos_Hipotesis_3$pik3ca_mut == "Presencia_mut")` pacientes presentaron mutación de este gen, un `r round(prop.table(table(Datos_Hipotesis_3$pik3ca_mut))*100,2)["Presencia_mut"]` % del total de pacientes.
+
+
+
+
+
+#### Tablas de contingencia
+<!-- Hacemos una tabla con los números de casos para cada mutación -->
+
+<!-- ##### Mutaciones de TP53 -->
+```{r echo=FALSE, include=FALSE}
+tabla_tp53 <- table(Datos_Hipotesis_3$Subtipo, Datos_Hipotesis_3$tp53_mut)
+
+tabla_tp53
+
+
+#porcentajes por subtipo
+round(prop.table(tabla_tp53, margin = 1)*100, 2)
+```
+
+
+<!-- ##### Mutaciones de PIK3CA -->
+```{r echo=FALSE, include=FALSE}
+tabla_pik3ca <- table(Datos_Hipotesis_3$Subtipo, Datos_Hipotesis_3$pik3ca_mut)
+
+tabla_pik3ca
+
+#porcentajes por subtipo
+round(prop.table(tabla_pik3ca, margin = 1)*100,2)
+
+```
+
+<!-- Hacemos las tablas más bonitas: -->
+
+```{r echo=FALSE}
+
+knitr::kable(
+  addmargins(tabla_tp53),
+  caption = "Tabla 1. Frecuencia de mutaciones de TP53 según subtipo molecular")
+
+
+
+knitr::kable(
+  addmargins(tabla_pik3ca),
+  caption = "Tabla 2. Frecuencia de mutaciones de PIK3CA según subtipo molecular"
+)
+```
+
+
+
+### Análisis estadístico: Chi-cuadrado
+<!-- Usamos el test de Chi-cuadrado porque las variables cuya relación vamos a estudiar son ambas cualitativas. -->
+
+<!-- #### Asociación entre TP53 y subtipo molecular -->
+```{r echo=FALSE, include=FALSE}
+chi_tp53 <- chisq.test(tabla_tp53)
+
+chi_tp53
+```
+
+
+<!-- #### Asociación entre PIK3CA y subtipo molecular -->
+```{r echo=FALSE, include=FALSE}
+chi_pik3ca <- chisq.test(tabla_pik3ca)
+
+chi_pik3ca
+```
+
+
+<!-- #### Conclusión del análisis estadístico -->
+
+Las pruebas de Chi-cuadrado dan lugar a los siguientes resultados:
+
+- **TP53:** el p valor obtenido es **`r chi_tp53$p.value`**. Como es `r ifelse(chi_tp53$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_tp53$p.value < 0.05, "se rechaza", "no se rechaza")` H0. Por tanto, `r ifelse(chi_tp53$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de TP53 y el subtipo molecular.
+
+- **PIK3CA:** el p-valor obtenido es **`r chi_pik3ca$p.value`**. Como es `r ifelse(chi_pik3ca$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_pik3ca$p.value < 0.05, "se rechaza", "no se rechaza")` H0. Por tanto, `r ifelse(chi_pik3ca$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de PIK3CA y el subtipo molecular.
+
+
+
+### Representación gráfica
+
+<!-- Antes de usar ggplot2, tenemos que pasar los datos a un formato en el que la función ggplot2 pueda leerlos, por lo que aplicamos as.data.frame para pasarlos a formato tabla. Además, se ha utilizado, con ayuda de la IA, la función "geom_bar" para una representación más adecuada de las variables.-->
+
+#### TP53
+```{r echo=FALSE}
+library(ggplot2)
+library(dplyr)
+
+grafico_tp53 <- as.data.frame(prop.table(tabla_tp53, 1)*100)
+
+colnames(grafico_tp53) <- c("Subtipo", "Mutacion", "Porcentaje")
+
+grafico_tp53 <- subset(grafico_tp53, Mutacion == "Presencia_mut")
+
+ggplot(grafico_tp53, aes(x = Subtipo, y = Porcentaje)) +
+  geom_bar(stat = "identity", fill = "coral") +
+  labs(title = "Porcentaje de pacientes con mutación TP53",
+       subtitle = "Comparación entre subtipos moleculares", 
+       x = "Subtipo molecular",
+       y = "Pacientes con mutación (%)")
+```
+
+
+#### PIK3CA
+```{r echo=FALSE}
+library(ggplot2)
+library(dplyr)
+
+grafico_pik3ca <- as.data.frame(prop.table(tabla_pik3ca, 1)*100)
+
+colnames(grafico_pik3ca) <- c("Subtipo", "Mutacion", "Porcentaje")
+
+grafico_pik3ca <- subset(grafico_pik3ca, Mutacion == "Presencia_mut")
+
+ggplot(grafico_pik3ca, aes(x = Subtipo, y = Porcentaje)) +
+  geom_bar(stat = "identity", fill = "coral") +
+  labs(title = "Porcentaje de pacientes con mutación PIK3CA",
+       subtitle = "Comparación entre subtipos moleculares", 
+       x = "Subtipo molecular",
+       y = "Pacientes con mutación (%)")
+```
+
+
+
+---
 ## Hipótesis 4: 
 
 Las pacientes con tumores de subtipos Basal-like y HER2-enriched, mayor tamaño tumoral y estadio más avanzado presentan una menor supervivencia global y una mayor proporción de fallecimientos que las pacientes con tumores luminales. 
@@ -247,6 +436,8 @@ kable(Variables_H4,
       align = 'c')
 
 ```
+
+
 
 
 
