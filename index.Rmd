@@ -1,14 +1,19 @@
 ---
 title: "index"
-author: "Claudia Frías Cabello"
+author: "Claudia Frías Cabello , María Mateos Guerra, María Pérez-Borbujo Mohedo y Lucía Dominguez Chamizo"
 date: "`r Sys.Date()`"
 output: 
   html_document:
     toc: TRUE
     number_sections: TRUE
 ---
+
 ![](Logo_FacCiencias (1).png){width="10%" style="float:left;"}
 ![](Logo_UCO (1).png){width="8%" style="float:right;"}
+
+
+
+
 
 <br><br><br><br><br><br>
 
@@ -64,6 +69,9 @@ Datos <- Datos |>
 ```
 
 
+
+
+
 ```{r select, echo= FALSE, include=FALSE}
 library(dplyr)
 
@@ -105,12 +113,337 @@ knitr::kable(head(Datos, 10), caption = "Tabla 1. Diez primeras observaciones", 
 ```
 
 
+
+
+## Hipotesis 1 
+
+Los subtipos moleculares **Basal-like** y **HER2-enriched** presentan características tumorales de mayor agresividad que los subtipos **Luminal A** y **Luminal B**, manifestadas en un mayor tamaño tumoral, estadio más avanzado y grado histológico más elevado.
+
+Con esto queremos comprobar si existen diferencias en la agresividad del cáncer de mama dependiendo del subtipo molecular.
+
+Para ello, dividimos los subtipos en dos grupos:
+
+- Grupo 1: **Basal-like** y **HER2-enriched** (los que planteamos como más agresivos).
+- Grupo 2: **Luminal A** y **Luminal B** (los que planteamos como menos agresivos).
+Después vamos a comparar las características tumorales de ambos grupos.
+
+Para esta primera hipótesis hemos tenido en cuenta las siguientes variables : 
+
+
+
+
+```{r echo=FALSE}
+library(knitr)
+
+variables <- data.frame(
+  Variable = c("Subtipo", "age_at_diagnosis", "tumor_size", "tumor_stage", "neoplasm_histologic_grade"
+              ),
+
+  Tipo = c("Cualitativa nominal", "Cuantitativa",
+           "Cuantitativa", "Cualitativa ordinal","Cualitativa ordinal"),
+  Descripcion = c(
+    "Clasificación molecular del tumor según PAM50.",
+    "Permite describir las características demográficas de las pacientes.",
+    "Permite evaluar las dimensiones del tumor primario.",
+    "Proporciona información sobre la extensión de la enfermedad en el momento del diagnóstico.",
+    "permite valorar el grado de diferenciación celular y aproximarse a la agresividad biológica del tumor."
+
+  )
+)
+kable(
+  variables,
+  caption = "Descripción y clasificación de las variables del estudio",
+  col.names = c("Variable", "Tipo de variable", "Descripción"),
+  align = c("l", "l", "l"),
+  booktabs = TRUE
+)
+```
+
+
+
+
+
+
+
+
+**Características clínicas y anatomopatológicas**
+
+
+
+```{r seleccion-de-variables, echo=FALSE, message=FALSE,warning=FALSE}
+
+datos_seleccionados <- Datos %>% 
+  filter(Subtipo %in% c("Basal", "Her2", "LumA", "LumB")) %>% 
+  select(
+    subtipo_molecular = `Subtipo`,
+    edad = age_at_diagnosis, 
+    tamaño_tumoral = tumor_size, 
+    estadio_tumoral = tumor_stage,
+    grado_histologico = neoplasm_histologic_grade
+  )
+```
+
+
+
+Tabla con variables seleccionadas 
+
+```{r tabla-datos-seleccionados, echo=FALSE}
+kable(
+  head(datos_seleccionados, 10),
+  caption = "Tabla 1. Caracteristicas clínicas y anatomopatológicas de los primeros 10 pacientes"
+)
+```
+
+
+### Análisis de las variables
+
+**Cálculo de la media y la mediana**
+
+
+
+```{r}
+# Media de la edad
+mean(datos_seleccionados$edad, na.rm = TRUE)
+
+# Mediana de la edad
+median(datos_seleccionados$edad, na.rm = TRUE)
+
+# Media del tamaño tumoral
+mean(datos_seleccionados$tamaño_tumoral, na.rm = TRUE)
+
+# Mediana del tamaño tumoral
+median(datos_seleccionados$tamaño_tumoral, na.rm = TRUE)
+```
+
+
+La muestra está formada por `r nrow(datos_seleccionados)` pacientes.
+
+**Interpretación de los resultados de las medias y medianas:**
+
+La edad media de las pacientes es de 61,92 años, mientras que la mediana es de 62,84 años. En cuanto al tamaño tumoral, se obtiene una media de 26,39 y una mediana de 23. La media del tamaño tumoral es ligeramente superior a la mediana, lo que podría indicar cierta asimetría hacia valores más elevados, posiblemente debido a la presencia de algunos tumores de mayor tamaño.
+
+
+**T-Test:**
+
+Grupo 1: Basal + HER2.
+Grupo 2: Luminal A + Luminal B.
+Variable cuantitativa: tamaño_tumoral.
+
+Queremos comprobar si el tamaño medio de los tumores es diferente entre ambos grupos.
+
+**H0**: No existen diferencias en el tamaño tumoral medio entre los grupos Basal+HER2 y Luminal.
+
+**H1**: Existen diferencias en el tamaño tumoral medio entre ambos grupos.
+
+
+```{r echo=FALSE}
+test_tumoral <- t.test(
+  tamaño_tumoral ~ ifelse(
+    subtipo_molecular %in% c("Basal", "Her2"),
+    "Basal_HER2",
+    "Luminal"
+  ),
+  data = datos_seleccionados
+)
+```
+
+
+El p-valor obtenido es `r (test_tumoral$p.value)`.
+
+El p-valor obtenido en la prueba t es `r test_tumoral$p.value`.
+Como el p-valor es `r ifelse(test_tumoral$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_tumoral$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
+
+Por tanto , `r ifelse (test_tumoral$p.value  < 0.05 , "existen diferencias estadisticamente significativas" , "no existen diferencias significativas")` en el tamaño tumoral medio entre ambos grupos.
+El grupo Basal-like + HER2-enriched presenta un tamaño tumoral medio superior al grupo Luminal A + Luminal B.
+
+
+
+
+**Chi-cuadrado para el estadio tumoral**
+
+- Grupo 1: Basal-like + HER2-enriched.
+
+- Grupo 2: Luminal A + Luminal B
+
+**H0**: No existe asociación entre el grupo de subtipo molecular y el estadio tumoral.
+
+**H1**: Existe asociación entre el grupo de subtipo molecular y el estadio tumoral.
+
+
+```{r chi-estadio, echo=FALSE}
+library(dplyr)
+
+tabla_estadio <- datos_seleccionados %>%
+  mutate(
+    grupo_comparacion = ifelse(
+      subtipo_molecular %in% c("Basal", "Her2"),
+      "Basal_HER2",
+      "Luminal"
+    )
+  ) %>%
+  select(grupo_comparacion, estadio_tumoral) %>%
+  filter(!is.na(estadio_tumoral)) %>%
+  table()
+
+tabla_estadio
+
+```
+
+
+
+
+Ahora realizamos el contraste: 
+
+
+```{r test-estadio, echo=FALSE}
+chisq.test(tabla_estadio)
+```
+
+Chi cuadrado : Grado histológico 
+
+
+```{r chi-grado, echo=FALSE}
+tabla_grado <- datos_seleccionados %>%
+  mutate(
+    grupo_comparacion = ifelse(
+      subtipo_molecular %in% c("Basal", "Her2"),
+      "Basal_HER2",
+      "Luminal"
+    )
+  ) %>%
+  select(grupo_comparacion, grado_histologico) %>%
+  filter(!is.na(grado_histologico)) %>%
+  table()
+
+tabla_grado
+```
+
+
+```{r}
+test_estadio <- chisq.test(tabla_estadio)
+test_grado <- chisq.test(tabla_grado)
+```
+
+
+**Interpretación de los resultado:**
+
+
+
+En ambos contrastes utilizamos un nivel de significación de 0,05.
+
+**Relacion entre el subtipo molecular y el estadio tumoral:**
+
+El p-valor obtenido es `r (test_estadio$p.value)`.
+
+El p-valor obtenido en la prueba chi-cuadrado es `r test_estadio$p.value`.
+Como el p-valor es `r ifelse(test_estadio$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_estadio$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
+
+Por tanto , `r ifelse (test_estadio$p.value  < 0.05 , "existe asociación" , "no existen asociación")` entre el subtipo molecular y el estadio tumoral.
+
+
+**Relacion entre el subtipo molecular y el grado histológico:**
+
+El p-valor obtenido es `r (test_grado$p.value)`.
+
+El p-valor obtenido en la prueba chi-cuadrado es `r test_grado$p.value`.
+Como el p-valor es `r ifelse(test_grado$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_grado$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
+
+Por tanto , `r ifelse (test_grado$p.value  < 0.05 , "existe asociación" , "no existe asociación")` entre el subtipo molecular y el grado histológico.
+
+
+
+
+
+
+### Gráfico
+
+
+
+```{r echo=FALSE}
+library(ggplot2)
+library(dplyr)
+
+datos_seleccionados <- datos_seleccionados %>%
+  mutate(
+    grupo = ifelse(
+      subtipo_molecular %in% c("Basal", "Her2"),
+      "Basal-like + HER2-enriched",
+      "Luminal A + Luminal B"
+    )
+  )
+```
+
+
+Gráfico 1.Tamaño tumoral según el grupo molecular
+
+
+```{r echo=FALSE}
+ggplot(datos_seleccionados, 
+       aes(x = grupo, y = tamaño_tumoral, fill = grupo)) +
+  geom_boxplot(alpha = 0.6, outlier.shape = NA) +
+  geom_jitter(width = 0.15, alpha = 0.3, size = 1.5) +
+  labs(
+    title = "Tamaño tumoral según grupo molecular",
+    x = "Grupo molecular",
+    y = "Tamaño tumoral"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+
+Gráfico 2.Edad diagnóstico según el grupo molecular 
+
+```{r echo=FALSE}
+ggplot(
+  datos_seleccionados,
+  aes(x = grupo, y = edad, fill = grupo)
+) +
+  geom_boxplot(alpha = 0.6, na.rm = TRUE) +
+  geom_jitter(width = 0.15, alpha = 0.3, size = 1.5, na.rm = TRUE) +
+  labs(
+    title = "Edad al diagnóstico según grupo molecular",
+    x = "Grupo molecular",
+    y = "Edad al diagnóstico (años)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+
+
+
+**Conclusión de la hipótesis 1: Diferencias en la agresividad tumoral según el subtipo molecular**
+
+El objetivo de esta hipótesis era determinar si los subtipos moleculares Basal-like y HER2-enriched presentan características tumorales asociadas a una mayor agresividad en comparación con los subtipos Luminal A y Luminal B.
+
+Para ello, dividimos los subtipos moleculares en dos grupos y se analizaron diferentes características clínicas y anatomopatológicas: el tamaño tumoral, el estadio tumoral y el grado histológico.
+
+En primer lugar, se comparó el tamaño tumoral medio mediante una prueba t de Student. Los resultados mostraron que si existen diferencias estadisticamente significativas entre ambos grupos. Además, el grupo Basal-like y HER2-enriched presentó un tamaño tumoral medio superior al del grupo Luminal.
+
+En segundo lugar, se estudió la relación entre el grupo molecular y el estadio tumoral mediante la prueba chi-cuadrado. Los resultados indicaron que existe una asociación estadísticamente significativa entre ambas variables.
+
+Por último, se analizó la relación entre el grupo molecular y el grado histológico, obteniéndose que existe una asociación estadísticamente significativa.
+
+En conjunto, los resultados obtenidos respaldan nuestra hipótesis inicial, ya que el grupo formado por los subtipos **Basal-like** y **HER2-enriched** presenta características tumorales asociadas a una **mayor agresividad** en comparación con el grupo **Luminal A** y **Luminal B**. En concreto, este grupo muestra un tamaño tumoral medio superior y existen diferencias estadísticamente significativas en la distribución del estadio tumoral y del grado histológico entre ambos grupos. Por tanto, los resultados sugieren una asociación entre el subtipo molecular y determinadas características relacionadas con la agresividad tumoral.
+
+Por lo tanto, es importante señalar que estas variables representan características clínicas y anatomopatológicas relacionadas con la agresividad tumoral, pero no permiten medir directamente el comportamiento biológico o el pronóstico de la enfermedad.
+
+
+
+
+
+
+
 # Análisis e hipótesis
 
 ## Hipótesis 2: 
 
 Receptores hormonales y expresión génica 
 Los subtípos moleculares del cáncer de mama presentan perfiles diferenciadoas de receptores hormonales y expresión génica, de manera que los tumores luminales muestran positividad para receptores de estrógenos y progesterona, mientras que los HER2-enriched presentan msyor positividad para HER2.
+```{r}
+
+```
 
 - Variables del estudio: 
 
@@ -209,6 +542,195 @@ kable(Variables, caption = "Tabla 4. Descripción y clasificación de las variab
 
 ```
 
+
+```{r echo=FALSE}
+library(knitr)
+library(ggplot2)
+library(dplyr)
+```
+
+- **Hipótesis nula (H0)**: no existe asociación entre la presencia de mutaciones en TP53 o PIK3CA y el subtipo molecular del cáncer de mama.
+
+- **Hipótesis alternativa (H1)**: existe asociación entre la presencia de mutaciones en TP53 o PIK3CA y el subtipo molecular del cáncer de mama.
+
+---
+
+
+<!-- Transformo las mutaciones en variables binarias -->
+
+```{r echo=FALSE, include=FALSE}
+Datos_Hipotesis_3$tp53_mut <- ifelse(Datos_Hipotesis_3$tp53_mut == "0", "Ausencia_mut", "Presencia_mut")
+
+Datos_Hipotesis_3$pik3ca_mut <- ifelse(Datos_Hipotesis_3$pik3ca_mut == "0", "Ausencia_mut", "Presencia_mut") 
+
+# comprobamos que se hayan cambiado las variables
+head(Datos_Hipotesis_3)
+
+# vemos si hay variables sin datos
+colSums(is.na(Datos_Hipotesis_3))
+# nos aparece que en la variable 'Subtipo', hay 6 datos (pacientes) sin valores, sin subtipo. Por tanto, no trabajaremos con esos 6 datos y basaremos la hipótesis en 1.898 pacientes en lugar de 1.904.
+# Eliminamos los valores vacíos
+Datos_Hipotesis_3 <- na.omit(Datos_Hipotesis_3)
+
+
+nrow(Datos_Hipotesis_3)
+```
+
+
+
+
+### Frecuencia de mutaciones
+<!-- Estos resultados permiten conocer cuántos pacientes presentan mutaciones en cada gen y qué porcentaje relativo representan respecto al total. -->
+
+#### Frecuencia de mutaciones en TP53
+```{r echo=FALSE, include=FALSE}
+table(Datos_Hipotesis_3$tp53_mut)
+
+# frecuencias relativas, en %. Round redondea los resultados a 2 decimales. Prop.table convierte los recuentos en proporciones decimales. Se usó la IA en este chunk.
+round(prop.table(table(Datos_Hipotesis_3$tp53_mut))*100,2)
+
+```
+- `r sum(Datos_Hipotesis_3$tp53_mut == "Ausencia_mut")` pacientes no presentaron mutación de este gen, un `r round(prop.table(table(Datos_Hipotesis_3$tp53_mut))*100,2)["Ausencia_mut"]` % del total de pacientes.
+
+- Un total de `r sum(Datos_Hipotesis_3$tp53_mut == "Presencia_mut")` pacientes presentaron mutación de este gen, un `r round(prop.table(table(Datos_Hipotesis_3$tp53_mut))*100,2)["Presencia_mut"]` % del total de pacientes.
+
+
+
+#### Frecuencia de mutaciones en PIK3CA
+```{r echo=FALSE, include=FALSE}
+table(Datos_Hipotesis_3$pik3ca_mut)
+
+round(prop.table(table(Datos_Hipotesis_3$pik3ca_mut))*100,2)
+
+```
+
+- `r sum(Datos_Hipotesis_3$pik3ca_mut == "Ausencia_mut")` pacientes no presentaron mutación de este gen, un `r round(prop.table(table(Datos_Hipotesis_3$pik3ca_mut))*100,2)["Ausencia_mut"]` % del total de pacientes. 
+
+- `r sum(Datos_Hipotesis_3$pik3ca_mut == "Presencia_mut")` pacientes presentaron mutación de este gen, un `r round(prop.table(table(Datos_Hipotesis_3$pik3ca_mut))*100,2)["Presencia_mut"]` % del total de pacientes.
+
+
+
+
+
+#### Tablas de contingencia
+<!-- Hacemos una tabla con los números de casos para cada mutación -->
+
+<!-- ##### Mutaciones de TP53 -->
+```{r echo=FALSE, include=FALSE}
+tabla_tp53 <- table(Datos_Hipotesis_3$Subtipo, Datos_Hipotesis_3$tp53_mut)
+
+tabla_tp53
+
+
+#porcentajes por subtipo
+round(prop.table(tabla_tp53, margin = 1)*100, 2)
+```
+
+
+<!-- ##### Mutaciones de PIK3CA -->
+```{r echo=FALSE, include=FALSE}
+tabla_pik3ca <- table(Datos_Hipotesis_3$Subtipo, Datos_Hipotesis_3$pik3ca_mut)
+
+tabla_pik3ca
+
+#porcentajes por subtipo
+round(prop.table(tabla_pik3ca, margin = 1)*100,2)
+
+```
+
+<!-- Hacemos las tablas más bonitas: -->
+
+```{r echo=FALSE}
+
+knitr::kable(
+  addmargins(tabla_tp53),
+  caption = "Tabla 1. Frecuencia de mutaciones de TP53 según subtipo molecular")
+
+
+
+knitr::kable(
+  addmargins(tabla_pik3ca),
+  caption = "Tabla 2. Frecuencia de mutaciones de PIK3CA según subtipo molecular"
+)
+```
+
+
+
+### Análisis estadístico: Chi-cuadrado
+<!-- Usamos el test de Chi-cuadrado porque las variables cuya relación vamos a estudiar son ambas cualitativas. -->
+
+<!-- #### Asociación entre TP53 y subtipo molecular -->
+```{r echo=FALSE, include=FALSE}
+chi_tp53 <- chisq.test(tabla_tp53)
+
+chi_tp53
+```
+
+
+<!-- #### Asociación entre PIK3CA y subtipo molecular -->
+```{r echo=FALSE, include=FALSE}
+chi_pik3ca <- chisq.test(tabla_pik3ca)
+
+chi_pik3ca
+```
+
+
+<!-- #### Conclusión del análisis estadístico -->
+
+Las pruebas de Chi-cuadrado dan lugar a los siguientes resultados:
+
+- **TP53:** el p valor obtenido es **`r chi_tp53$p.value`**. Como es `r ifelse(chi_tp53$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_tp53$p.value < 0.05, "se rechaza", "no se rechaza")` H0. Por tanto, `r ifelse(chi_tp53$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de TP53 y el subtipo molecular.
+
+- **PIK3CA:** el p-valor obtenido es **`r chi_pik3ca$p.value`**. Como es `r ifelse(chi_pik3ca$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_pik3ca$p.value < 0.05, "se rechaza", "no se rechaza")` H0. Por tanto, `r ifelse(chi_pik3ca$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de PIK3CA y el subtipo molecular.
+
+
+
+### Representación gráfica
+
+<!-- Antes de usar ggplot2, tenemos que pasar los datos a un formato en el que la función ggplot2 pueda leerlos, por lo que aplicamos as.data.frame para pasarlos a formato tabla. Además, se ha utilizado, con ayuda de la IA, la función "geom_bar" para una representación más adecuada de las variables.-->
+
+#### TP53
+```{r echo=FALSE}
+library(ggplot2)
+library(dplyr)
+
+grafico_tp53 <- as.data.frame(prop.table(tabla_tp53, 1)*100)
+
+colnames(grafico_tp53) <- c("Subtipo", "Mutacion", "Porcentaje")
+
+grafico_tp53 <- subset(grafico_tp53, Mutacion == "Presencia_mut")
+
+ggplot(grafico_tp53, aes(x = Subtipo, y = Porcentaje)) +
+  geom_bar(stat = "identity", fill = "coral") +
+  labs(title = "Porcentaje de pacientes con mutación TP53",
+       subtitle = "Comparación entre subtipos moleculares", 
+       x = "Subtipo molecular",
+       y = "Pacientes con mutación (%)")
+```
+
+ 
+#### PIK3CA
+```{r echo=FALSE}
+library(ggplot2)
+library(dplyr)
+
+grafico_pik3ca <- as.data.frame(prop.table(tabla_pik3ca, 1)*100)
+
+colnames(grafico_pik3ca) <- c("Subtipo", "Mutacion", "Porcentaje")
+
+grafico_pik3ca <- subset(grafico_pik3ca, Mutacion == "Presencia_mut")
+
+ggplot(grafico_pik3ca, aes(x = Subtipo, y = Porcentaje)) +
+  geom_bar(stat = "identity", fill = "coral") +
+  labs(title = "Porcentaje de pacientes con mutación PIK3CA",
+       subtitle = "Comparación entre subtipos moleculares", 
+       x = "Subtipo molecular",
+       y = "Pacientes con mutación (%)")
+```
+
+
+
+---
 ## Hipótesis 4: 
 
 Las pacientes con tumores de subtipos Basal-like y HER2-enriched, mayor tamaño tumoral y estadio más avanzado presentan una menor supervivencia global y una mayor proporción de fallecimientos que las pacientes con tumores luminales. 
@@ -266,7 +788,6 @@ datos_p4 <- Datos |>
 ```
 
 ```{r estadística descriptiva, echo=FALSE, include=FALSE}
-
 
 datos_p4 %>%
   group_by(Subtipo) %>%
@@ -398,3 +919,4 @@ summary(modelo_log)
 exp(coef(modelo_log))
 ```
 
+>>>>>>> c88d86cb0d41a944c676748ffc2454f15f32ee68
