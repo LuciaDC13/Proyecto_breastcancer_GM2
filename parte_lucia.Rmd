@@ -87,7 +87,23 @@ kable(Variables, caption = "Descripción y clasificación de las variables de la
 
 
 
+# RANDOM
 
+### Resultados y conclusión
+
+Se plantearon dos hipótesis: **H0**, no existe asociación entre la presencia de mutaciones en TP53 o PIK3CA y el subtipo molecular del cáncer de mama; y **H1**, existe asociación entre ambas variables.
+
+Las pruebas Chi-cuadrado dieron los siguientes resultados:
+
+- **TP53:** el p-valor obtenido es `r chi_tp53$p.value`. Como es `r ifelse(chi_tp53$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_tp53$p.value < 0.05, "se rechaza", "no se rechaza")` H0. Por tanto, `r ifelse(chi_tp53$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de TP53 y el subtipo molecular.
+
+- **PIK3CA:** el p-valor obtenido es `r chi_pik3ca$p.value`. Como es `r ifelse(chi_pik3ca$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_pik3ca$p.value < 0.05, "se rechaza", "no se rechaza")` H0. Por tanto, `r ifelse(chi_pik3ca$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de PIK3CA y el subtipo molecular.
+
+En cuanto a la distribución de las mutaciones, **TP53** presenta las mayores frecuencias en Basal (88,44 %) y HER2 (70 %), mientras que **PIK3CA** destaca en Luminal A (57,44 %), Normal (50 %) y HER2 (41,36 %).
+
+Estos resultados respaldan parcialmente nuestra hipótesis inicial: se confirma la mayor frecuencia de mutaciones de TP53 en Basal y HER2 y la de PIK3CA en Luminal A, pero no en Luminal B (34,92 %).
+
+En conclusión, existe una asociación estadísticamente significativa entre las mutaciones de TP53 y PIK3CA y los subtipos moleculares del cáncer de mama. Esto demuestra que las alteraciones genéticas no se distribuyen por igual entre los distintos subtipos, aunque la asociación encontrada no implica una relación causal entre las mutaciones y el subtipo molecular.
 
 
 
