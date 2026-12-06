@@ -708,7 +708,7 @@ ggplot(grafico_tp53, aes(x = Subtipo, y = Porcentaje)) +
        y = "Pacientes con mutación (%)")
 ```
 
-
+ 
 #### PIK3CA
 ```{r echo=FALSE}
 library(ggplot2)
