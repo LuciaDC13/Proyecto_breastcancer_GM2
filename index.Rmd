@@ -11,8 +11,10 @@ output:
 ![](Logo_FacCiencias (1).png){width="10%" style="float:left;"}
 ![](Logo_UCO (1).png){width="8%" style="float:right;"}
 
-
-
+<style>
+body{background-color: #FADADD; /*Color de fondo de toda la página */
+}
+</style>
 
 
 <br><br><br><br><br><br>
@@ -197,7 +199,7 @@ kable(
 
 ### Análisis de las variables
 
-**Cálculo de la media y la mediana**
+#### Cálculo de la media y la mediana
 
 
 
@@ -223,7 +225,7 @@ La muestra está formada por `r nrow(datos_seleccionados)` pacientes.
 La edad media de las pacientes es de 61,92 años, mientras que la mediana es de 62,84 años. En cuanto al tamaño tumoral, se obtiene una media de 26,39 y una mediana de 23. La media del tamaño tumoral es ligeramente superior a la mediana, lo que podría indicar cierta asimetría hacia valores más elevados, posiblemente debido a la presencia de algunos tumores de mayor tamaño.
 
 
-**T-Test:**
+#### T-Test:
 
 Grupo 1: Basal + HER2.
 Grupo 2: Luminal A + Luminal B.
@@ -259,7 +261,7 @@ El grupo Basal-like + HER2-enriched presenta un tamaño tumoral medio superior a
 
 
 
-**Chi-cuadrado para el estadio tumoral**
+#### Chi-cuadrado para el estadio tumoral
 
 - Grupo 1: Basal-like + HER2-enriched.
 
@@ -359,6 +361,8 @@ Por tanto , `r ifelse (test_grado$p.value  < 0.05 , "existe asociación" , "no e
 
 
 
+
+
 ```{r echo=FALSE}
 library(ggplot2)
 library(dplyr)
@@ -373,22 +377,6 @@ datos_seleccionados <- datos_seleccionados %>%
   )
 ```
 
-
-
-
-```{r echo=FALSE, fig.cap="Gráfico 1.Tamaño tumoral según el grupo molecular"}
-ggplot(datos_seleccionados, 
-       aes(x = grupo, y = tamaño_tumoral, fill = grupo)) +
-  geom_boxplot(alpha = 0.6, outlier.shape = NA) +
-  geom_jitter(width = 0.15, alpha = 0.3, size = 1.5) +
-  labs(
-    title = "Tamaño tumoral según grupo molecular",
-    x = "Grupo molecular",
-    y = "Tamaño tumoral"
-  ) +
-  theme_minimal() +
-  theme(legend.position = "none")
-```
 
 
 
@@ -413,11 +401,11 @@ ggplot(
 
 **Conclusión de la hipótesis 1: Diferencias en la agresividad tumoral según el subtipo molecular**
 
-El objetivo de esta hipótesis era determinar si los subtipos moleculares Basal-like y HER2-enriched presentan características tumorales asociadas a una mayor agresividad en comparación con los subtipos Luminal A y Luminal B.
+El objetivo de esta hipótesis era determinar si los subtipos moleculares **Basal-like** y **HER2-enriched** presentan características tumorales asociadas a una mayor agresividad en comparación con los subtipos **Luminal A** y **Luminal B**.
 
 Para ello, dividimos los subtipos moleculares en dos grupos y se analizaron diferentes características clínicas y anatomopatológicas: el tamaño tumoral, el estadio tumoral y el grado histológico.
 
-En primer lugar, se comparó el tamaño tumoral medio mediante una prueba t de Student. Los resultados mostraron que si existen diferencias estadisticamente significativas entre ambos grupos. Además, el grupo Basal-like y HER2-enriched presentó un tamaño tumoral medio superior al del grupo Luminal.
+En primer lugar, se comparó el tamaño tumoral medio mediante una prueba t de Student. Los resultados mostraron que si existen diferencias estadisticamente significativas entre ambos grupos. Además, el grupo **Basal-like** y **HER2-enriched** presentó un tamaño tumoral medio superior al del grupo Luminal.
 
 En segundo lugar, se estudió la relación entre el grupo molecular y el estadio tumoral mediante la prueba chi-cuadrado. Los resultados indicaron que existe una asociación estadísticamente significativa entre ambas variables.
 
@@ -435,13 +423,15 @@ Por lo tanto, es importante señalar que estas variables representan caracterís
 
 
 
+
+
+
+
 ## Hipótesis 2
 
 Receptores hormonales y expresión génica 
 Los subtipos moleculares del cáncer de mama presentan perfiles diferenciados de receptores hormonales y expresión génica, de manera que los tumores luminales muestran positividad para receptores de estrógenos y progesterona, mientras que los HER2-enriched presentan mayor positividad para HER2.
-```{r}
 
-```
 
 - Variables del estudio: 
 
@@ -480,7 +470,244 @@ kable(
   booktabs = TRUE)
 ```
 
+### Analisis de datos 
 
+```{r seleccion-de-variables-2}
+
+# Selección de variables y cambio de nombres
+
+datos_seleccionados2 <- Datos %>%
+  select(
+    subtipo_molecular = Subtipo,
+    receptor_estrogenos = er_status,
+    receptor_progesterona = pr_status,
+    receptor_HER2 = her2_status,
+    expresion_BRCA1 = brca1,
+    expresion_CCNE1 = ccne1,
+    expresion_ERBB2 = erbb2,
+    expresion_GATA3 = gata3
+  )
+
+```
+
+
+
+
+```{r tabla-datos-seleccionados-2}
+
+knitr::kable(
+  head(datos_seleccionados2),
+  caption = "Tabla 2. Datos de las variables seleccionadas"
+)
+
+```
+
+
+### Relación entre el subtipo molecular y los receptores ER, PR y HER2: 
+
+- Subtipo: subtipo molecular.
+- er_status: receptor de estrógenos.
+- pr_status: receptor de progesterona.
+- her2_status: receptor HER2.
+
+```{r chi-cuadrado-receptores}
+
+# Asociación entre subtipo molecular y receptores
+
+# 1. Subtipo molecular y receptor de estrógenos
+
+tabla_ER <- table(
+  Datos$Subtipo,
+  Datos$er_status
+)
+
+chi_ER <- chisq.test(tabla_ER)
+chi_ER
+
+
+# 2. Subtipo molecular y receptor de progesterona
+
+tabla_PR <- table(
+  Datos$Subtipo,
+  Datos$pr_status
+)
+
+chi_PR <- chisq.test(tabla_PR)
+chi_PR
+
+
+# 3. Subtipo molecular y receptor HER2
+
+tabla_HER2 <- table(
+  Datos$Subtipo,
+  Datos$her2_status
+)
+
+chi_HER2 <- chisq.test(tabla_HER2)
+
+chi_HER2
+
+```
+
+```{r p-valores-chi-cuadrado}
+
+cat("P-valor receptor de estrógenos:", chi_ER$p.value, "\n")
+
+cat("P-valor receptor de progesterona:", chi_PR$p.value, "\n")
+
+cat("P-valor receptor HER2:", chi_HER2$p.value, "\n")
+
+```
+
+En todos los casos, los p-valores fueron inferiores a 0,05, por lo que se rechaza la hipótesis nula de independencia. Estos resultados indican que existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de cada uno de los tres receptores analizados.
+
+
+
+
+### medias y medianas de  expresión de los genes.
+Con los 4 genes que he selecionado.
+- BRCA1
+- CCNE1
+- ERBB2
+- GATA3
+
+```{r media-mediana-genes} 
+
+# Calcular la media y la mediana de la expresión de los genes
+
+media_genes <- Datos %>%
+  summarise(
+    media_BRCA1 = mean(brca1, na.rm = TRUE),
+    media_CCNE1 = mean(ccne1, na.rm = TRUE),
+    media_ERBB2 = mean(erbb2, na.rm = TRUE),
+    media_GATA3 = mean(gata3, na.rm = TRUE)
+  )
+
+mediana_genes <- Datos %>%
+  summarise(
+    mediana_BRCA1 = median(brca1, na.rm = TRUE),
+    mediana_CCNE1 = median(ccne1, na.rm = TRUE),
+    mediana_ERBB2 = median(erbb2, na.rm = TRUE),
+    mediana_GATA3 = median(gata3, na.rm = TRUE)
+  )
+
+# Mostrar resultados
+
+media_genes
+mediana_genes
+
+```
+
+
+
+
+
+### realizar la prueba tstudent para: comparar tamaño tumoral entre dos grupos 
+ 
+ Tamaño tumoral (tumor_size): es la variable cuantitativa que queremos comparar.
+Estado del receptor de estrógenos (er_status): es la variable cualitativa que divide a las pacientes en dos grupos: positivo y negativo.
+ 
+Es decir, estamos estudiando si el tamaño del tumor es diferente entre las pacientes con receptor de estrógenos positivo y las pacientes con receptor negativo.
+```{r prueba-t-tamano-tumoral}
+
+# Comparación del tamaño tumoral entre dos grupos
+# según el estado del receptor de estrógenos
+
+datos_ttest <- Datos %>%
+  filter(
+    !is.na(tumor_size),
+    !is.na(er_status),
+    er_status %in% c("Positive", "Negative")
+  ) %>%
+  mutate(
+    grupo = as.factor(er_status),
+    tumor_size = as.numeric(tumor_size)
+  )
+
+# Realizar la prueba t de Student
+
+resultado_ttest <- t.test(
+  tumor_size ~ grupo,
+  data = datos_ttest
+)
+
+# Mostrar resultados
+
+resultado_ttest
+
+```
+
+
+
+
+```{r p-valor} 
+
+# Extraer el p-valor de la prueba t
+
+p_valor <- resultado_ttest$p.value
+
+# Mostrar el p-valor
+
+cat("El p-valor de la prueba t es:", p_valor)
+
+```
+
+
+Como el p-value menor que 0,05	Existen diferencias estadísticamente significativas entre los grupos.
+
+### representar diferencias de expresion. 
+representar gráficamente las diferencias de expresión de los genes BRCA1, CCNE1, ERBB2 y GATA3 entre los distintos subtipos moleculares de cáncer de mama.
+
+
+
+```{r boxplots-expresion-genes}
+# Expresión de ERBB2
+# Crear una ventana con cuatro gráficos
+par(mfrow = c(2, 2))
+
+# Expresión de BRCA1
+boxplot(brca1 ~ Subtipo,
+        data = Datos,
+        main = "Expresión de BRCA1",
+        xlab = "Subtipo molecular",
+        ylab = "Expresión",
+        las = 2,
+        col = "lightblue")
+
+# Expresión de CCNE1
+boxplot(ccne1 ~ Subtipo,
+        data = Datos,
+        main = "Expresión de CCNE1",
+        xlab = "Subtipo molecular",
+        ylab = "Expresión",
+        las = 2,
+        col = "lightgreen")
+
+# Expresión de ERBB2
+boxplot(erbb2 ~ Subtipo,
+        data = Datos,
+        main = "Expresión de ERBB2",
+        xlab = "Subtipo molecular",
+        ylab = "Expresión",
+        las = 2,
+        col = "lightpink")
+
+# Expresión de GATA3
+boxplot(gata3 ~ Subtipo,
+        data = Datos,
+        main = "Expresión de GATA3",
+        xlab = "Subtipo molecular",
+        ylab = "Expresión",
+        las = 2,
+        col = "lightyellow")
+
+# Restaurar la configuración gráfica
+par(mfrow = c(1, 1))
+
+```
+
+
+Los diagramas de cajas muestran perfiles de expresión diferenciados según el subtipo molecular. ERBB2 es más alto en HER2-enriched, CCNE1 en Basal y GATA3 en los subtipos luminales (LumA y LumB), con valores bajos en Basal y claudin-low. BRCA1 presenta diferencias más moderadas. En conjunto, los resultados apoyan que cada subtipo tiene un perfil génico propio.
 
 
 ## Hipótesis 3
