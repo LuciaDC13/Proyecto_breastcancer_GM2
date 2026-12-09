@@ -110,7 +110,7 @@ Datos <- Datos |>
 
 ```{r primeras observaciones, echo=FALSE}
 
-knitr::kable(head(Datos, 10), caption = "Tabla 1. Diez primeras observaciones", align = "c")
+knitr::kable(head(Datos, 10), caption = "Tabla 1. Diez primeras observaciones. Se muestran los datos de las variables seleccionadas.", align = "c")
 
 ```
 
@@ -154,7 +154,7 @@ variables <- data.frame(
 )
 kable(
   variables,
-  caption = "Descripción y clasificación de las variables del estudio",
+  caption = "Tabla 2. Descripción y clasificación de las variables del estudio seleccionadas.",
   col.names = c("Variable", "Tipo de variable", "Descripción"),
   align = c("l", "l", "l"),
   booktabs = TRUE
@@ -192,7 +192,7 @@ Tabla con variables seleccionadas
 ```{r tabla-datos-seleccionados, echo=FALSE}
 kable(
   head(datos_seleccionados, 10),
-  caption = "Tabla 2. Caracteristicas clínicas y anatomopatológicas de los primeros 10 pacientes"
+  caption = "Tabla 3. Características clínicas y anatomopatológicas de los diez primeros pacientes."
 )
 ```
 
@@ -327,7 +327,7 @@ test_grado <- chisq.test(tabla_grado)
 ```
 
 
-**Interpretación de los resultado:**
+**Interpretación de los resultados:**
 
 
 
@@ -380,7 +380,7 @@ datos_seleccionados <- datos_seleccionados %>%
 
 
 
-```{r echo=FALSE, fig.cap="Gráfico 2.Edad diagnóstico según el grupo molecular"}
+```{r echo=FALSE, fig.cap="Figura 1.Representación Boxplot de la edad diagnóstico según el subtipo molecular del cáncer."}
 ggplot(
   datos_seleccionados,
   aes(x = grupo, y = edad, fill = grupo)
@@ -464,7 +464,7 @@ variables <- data.frame(
 
 kable(
   variables,
-  caption = "Tabla 3. Descripción y clasificación de las variables seleccionadas en esta hipótesis.",
+  caption = "Tabla 4. Descripción y clasificación de las variables seleccionadas en la hipótesis 2.",
   col.names = c("Variable", "Tipo de variable", "Descripción"),
   align = 'c',
   booktabs = TRUE)
@@ -497,7 +497,7 @@ datos_seleccionados2 <- Datos %>%
 
 knitr::kable(
   head(datos_seleccionados2),
-  caption = "Tabla 2. Datos de las variables seleccionadas"
+  caption = "Tabla 5. Desglose de categorías de las variables seleccionadas."
 )
 
 ```
@@ -655,12 +655,12 @@ cat("El p-valor de la prueba t es:", p_valor)
 
 Como el p-value menor que 0,05	Existen diferencias estadísticamente significativas entre los grupos.
 
-### representar diferencias de expresion. 
-representar gráficamente las diferencias de expresión de los genes BRCA1, CCNE1, ERBB2 y GATA3 entre los distintos subtipos moleculares de cáncer de mama.
+### Representación de diferencias en la expresión de cada gen. 
+Representar gráficamente las diferencias de expresión de los genes BRCA1, CCNE1, ERBB2 y GATA3 entre los distintos subtipos moleculares de cáncer de mama.
 
 
 
-```{r boxplots-expresion-genes}
+```{r boxplots-expresion-genes, fig.cap="Figura 2.Gráficos de diferencia de expresión en cada subtipo molecular de los genes seleccionados."}
 # Expresión de ERBB2
 # Crear una ventana con cuatro gráficos
 par(mfrow = c(2, 2))
@@ -741,7 +741,7 @@ Variables_seleccionadas <- as.data.frame(names(Datos_Hipotesis_3))
 ```
 
 
-<!--  Muestro mi tabla de variables -->
+<!--  Muestro mi tabla de variables...NO SIRVE, NI CASO -->
 ```{r echo=FALSE, include=FALSE}
 knitr::kable(Variables_seleccionadas, align = 'c', caption = "Tabla 3. Variables seleccionadas en esta hipótesis.")
 ```
@@ -763,7 +763,7 @@ Tipo = c("Identificadora", "Cualitativa nominal", "Cualitativa dicotómica", "Cu
 
 Descripción = c("Identificador único de cada paciente.", "Clasificación del subtipo molecular del tumor.", "Presencia o ausencia de mutaciones en el gen TP53.", "Presencia o ausencia de mutaciones en el gen PIK3CA."))
 
-kable(Variables, caption = "Tabla 4. Descripción y clasificación de las variables seleccionadas en esta hipótesis", col.names = c("Variable", "Tipo de variable", "Descripción"), align = 'c')
+kable(Variables, caption = "Tabla 6. Descripción y clasificación de las variables seleccionadas en esta hipótesis", col.names = c("Variable", "Tipo de variable", "Descripción"), align = 'c')
 
 ```
 
@@ -863,19 +863,19 @@ round(prop.table(tabla_pik3ca, margin = 1)*100,2)
 
 ```
 
-<!-- Hacemos las tablas más bonitas: -->
+<!-- Hacemos las tablas más bonitas, de las dos anteriores NADA: -->
 
 ```{r echo=FALSE}
 
 knitr::kable(
   addmargins(tabla_tp53),
-  caption = "Tabla 1. Frecuencia de mutaciones de TP53 según subtipo molecular")
+  caption = "Tabla 7. Frecuencia de mutaciones de TP53 según el subtipo molecular.")
 
 
 
 knitr::kable(
   addmargins(tabla_pik3ca),
-  caption = "Tabla 2. Frecuencia de mutaciones de PIK3CA según subtipo molecular"
+  caption = "Tabla 8. Frecuencia de mutaciones de PIK3CA según el subtipo molecular."
 )
 ```
 
@@ -915,7 +915,7 @@ Las pruebas de Chi-cuadrado dan lugar a los siguientes resultados:
 <!-- Antes de usar ggplot2, tenemos que pasar los datos a un formato en el que la función ggplot2 pueda leerlos, por lo que aplicamos as.data.frame para pasarlos a formato tabla. Además, se ha utilizado, con ayuda de la IA, la función "geom_bar" para una representación más adecuada de las variables.-->
 
 #### TP53
-```{r echo=FALSE}
+```{r echo=FALSE, fig.cap="Figura 3. Porcentaje de pacientes con mutación en el gen TP53. Se muestra una comparación entre subtipos moleculares."}
 library(ggplot2)
 library(dplyr)
 
@@ -926,7 +926,7 @@ colnames(grafico_tp53) <- c("Subtipo", "Mutacion", "Porcentaje")
 grafico_tp53 <- subset(grafico_tp53, Mutacion == "Presencia_mut")
 
 ggplot(grafico_tp53, aes(x = Subtipo, y = Porcentaje)) +
-  geom_bar(stat = "identity", fill = "coral") +
+  geom_bar(stat = "identity", fill = "indianred2", width = 0.7) +
   labs(title = "Porcentaje de pacientes con mutación TP53",
        subtitle = "Comparación entre subtipos moleculares", 
        x = "Subtipo molecular",
@@ -935,7 +935,7 @@ ggplot(grafico_tp53, aes(x = Subtipo, y = Porcentaje)) +
 
  
 #### PIK3CA
-```{r echo=FALSE}
+```{r echo=FALSE, fig.cap="Figura 4. Porcentaje de pacientes con mutación en el gen PIK3CA. Se muestra una comparación entre subtipos moleculares."}
 library(ggplot2)
 library(dplyr)
 
@@ -946,7 +946,7 @@ colnames(grafico_pik3ca) <- c("Subtipo", "Mutacion", "Porcentaje")
 grafico_pik3ca <- subset(grafico_pik3ca, Mutacion == "Presencia_mut")
 
 ggplot(grafico_pik3ca, aes(x = Subtipo, y = Porcentaje)) +
-  geom_bar(stat = "identity", fill = "coral") +
+  geom_bar(stat = "identity", fill = "indianred2", width = 0.7) +
   labs(title = "Porcentaje de pacientes con mutación PIK3CA",
        subtitle = "Comparación entre subtipos moleculares", 
        x = "Subtipo molecular",
@@ -990,7 +990,7 @@ Variables_H4 <- data.frame(
 )
 
 kable(Variables_H4, 
-      caption = "Tabla 5. Descripción y clasificación de las variables seleccionadas en esta hipótesis.", 
+      caption = "Tabla 9. Descripción y clasificación de las variables seleccionadas en esta hipótesis.", 
       col.names = c("Variable", "Tipo de variable", "Descripción"), 
       align = 'c')
 
@@ -1059,16 +1059,16 @@ Para contrastar la hipótesis, se evaluó en primer lugar la diferencia en los m
 - **Factores clínicos adicionales:** De forma univariante, la mutación en *TP53* se asocia a una menor supervivencia (`r round(t_tp53$estimate[1], 2)` vs. `r round(t_tp53$estimate[2], 2)` meses; $p =$ `r format.pval(t_tp53$p.value, digits = 3)`). Por su parte, las pacientes tratadas con quimioterapia (`r round(t_quimio$estimate[2], 2)` vs. `r round(t_quimio$estimate[1], 2)` meses; $p =$ `r format.pval(t_quimio$p.value, digits = 3)`) u hormonoterapia ($p =$ `r format.pval(t_hormona$p.value, digits = 3)`) muestran menor tiempo medio de supervivencia en el análisis crudo, lo que refleja un sesgo de indicación clínica (se administran a tumores inicialmente más agresivos).
 
 ```{r tablas_contingencia_h4, echo=FALSE}
-knitr::kable(addmargins(tabla_subtipo), caption = "Tabla 6. Estado vital según grupo molecular (Basal/HER2 vs. Luminal).")
-knitr::kable(addmargins(tabla_tamano), caption = "Tabla 7. Estado vital según tamaño tumoral.")
-knitr::kable(addmargins(tabla_estadio), caption = "Tabla 8. Estado vital según estadio tumoral.")
+knitr::kable(addmargins(tabla_subtipo), caption = "Tabla 10. Estado vital según grupo molecular (Basal/HER2 vs. Luminal).")
+knitr::kable(addmargins(tabla_tamano), caption = "Tabla 11. Estado vital según tamaño tumoral.")
+knitr::kable(addmargins(tabla_estadio), caption = "Tabla 12. Estado vital según estadio tumoral.")
 ```
 
 
 
 ### Representación gráfica
 
-```{r boxplots_supervivencia, fig.show="hold", out.width="50%", fig.height=8, warning=FALSE, message=FALSE, echo=FALSE}
+```{r boxplots_supervivencia, fig.show="hold", out.width="50%", fig.height=8, warning=FALSE, message=FALSE, echo=FALSE, fig.cap= "Figura 5. Representación de la supervivencia en los pacientes según subtipo molecular, Basal/HER2 o Luminal, el estadio del tumor y el uso de quimioterapia."}
 library(ggplot2)
 
 ggplot(datos_p4, aes(x = Subtipo, y = overall_survival_months, fill = Subtipo))+
