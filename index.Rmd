@@ -11,8 +11,10 @@ output:
 ![](Logo_FacCiencias (1).png){width="10%" style="float:left;"}
 ![](Logo_UCO (1).png){width="8%" style="float:right;"}
 
-
-
+<style>
+body{background-color: #FADADD; /*Color de fondo de toda la página */
+}
+</style>
 
 
 <br><br><br><br><br><br>
@@ -197,7 +199,7 @@ kable(
 
 ### Análisis de las variables
 
-**Cálculo de la media y la mediana**
+#### Cálculo de la media y la mediana
 
 
 
@@ -223,7 +225,7 @@ La muestra está formada por `r nrow(datos_seleccionados)` pacientes.
 La edad media de las pacientes es de 61,92 años, mientras que la mediana es de 62,84 años. En cuanto al tamaño tumoral, se obtiene una media de 26,39 y una mediana de 23. La media del tamaño tumoral es ligeramente superior a la mediana, lo que podría indicar cierta asimetría hacia valores más elevados, posiblemente debido a la presencia de algunos tumores de mayor tamaño.
 
 
-**T-Test:**
+#### T-Test:
 
 Grupo 1: Basal + HER2.
 Grupo 2: Luminal A + Luminal B.
@@ -259,7 +261,7 @@ El grupo Basal-like + HER2-enriched presenta un tamaño tumoral medio superior a
 
 
 
-**Chi-cuadrado para el estadio tumoral**
+#### Chi-cuadrado para el estadio tumoral
 
 - Grupo 1: Basal-like + HER2-enriched.
 
@@ -359,6 +361,8 @@ Por tanto , `r ifelse (test_grado$p.value  < 0.05 , "existe asociación" , "no e
 
 
 
+
+
 ```{r echo=FALSE}
 library(ggplot2)
 library(dplyr)
@@ -373,22 +377,6 @@ datos_seleccionados <- datos_seleccionados %>%
   )
 ```
 
-
-
-
-```{r echo=FALSE, fig.cap="Gráfico 1.Tamaño tumoral según el grupo molecular"}
-ggplot(datos_seleccionados, 
-       aes(x = grupo, y = tamaño_tumoral, fill = grupo)) +
-  geom_boxplot(alpha = 0.6, outlier.shape = NA) +
-  geom_jitter(width = 0.15, alpha = 0.3, size = 1.5) +
-  labs(
-    title = "Tamaño tumoral según grupo molecular",
-    x = "Grupo molecular",
-    y = "Tamaño tumoral"
-  ) +
-  theme_minimal() +
-  theme(legend.position = "none")
-```
 
 
 
@@ -413,11 +401,11 @@ ggplot(
 
 **Conclusión de la hipótesis 1: Diferencias en la agresividad tumoral según el subtipo molecular**
 
-El objetivo de esta hipótesis era determinar si los subtipos moleculares Basal-like y HER2-enriched presentan características tumorales asociadas a una mayor agresividad en comparación con los subtipos Luminal A y Luminal B.
+El objetivo de esta hipótesis era determinar si los subtipos moleculares **Basal-like** y **HER2-enriched** presentan características tumorales asociadas a una mayor agresividad en comparación con los subtipos **Luminal A** y **Luminal B**.
 
 Para ello, dividimos los subtipos moleculares en dos grupos y se analizaron diferentes características clínicas y anatomopatológicas: el tamaño tumoral, el estadio tumoral y el grado histológico.
 
-En primer lugar, se comparó el tamaño tumoral medio mediante una prueba t de Student. Los resultados mostraron que si existen diferencias estadisticamente significativas entre ambos grupos. Además, el grupo Basal-like y HER2-enriched presentó un tamaño tumoral medio superior al del grupo Luminal.
+En primer lugar, se comparó el tamaño tumoral medio mediante una prueba t de Student. Los resultados mostraron que si existen diferencias estadisticamente significativas entre ambos grupos. Además, el grupo **Basal-like** y **HER2-enriched** presentó un tamaño tumoral medio superior al del grupo Luminal.
 
 En segundo lugar, se estudió la relación entre el grupo molecular y el estadio tumoral mediante la prueba chi-cuadrado. Los resultados indicaron que existe una asociación estadísticamente significativa entre ambas variables.
 
