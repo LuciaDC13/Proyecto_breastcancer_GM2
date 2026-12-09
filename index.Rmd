@@ -1,5 +1,5 @@
 ---
-title: "index"
+title: "Perfiles de expresión genética del cáncer de mama"
 author: "Claudia Frías Cabello , María Mateos Guerra, María Pérez-Borbujo Mohedo y Lucía Dominguez Chamizo"
 date: "`r Sys.Date()`"
 output: 
@@ -24,8 +24,14 @@ body{background-color: #FADADD; /*Color de fondo de toda la página */
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 ```
 
+<style>
+h1, h2, h3, h4 {
+  color: darkmagenta;
+}
+</style>
 
-# Introducción 
+
+# Introducción
 
 ## Contexto biológico: heterogeneidad del cáncer de mama
 
@@ -113,6 +119,8 @@ Datos <- Datos |>
 knitr::kable(head(Datos, 10), caption = "Tabla 1. Diez primeras observaciones", align = "c")
 
 ```
+
+
 
 
 # Análisis e hipótesis
@@ -414,9 +422,6 @@ Por último, se analizó la relación entre el grupo molecular y el grado histol
 En conjunto, los resultados obtenidos respaldan nuestra hipótesis inicial, ya que el grupo formado por los subtipos **Basal-like** y **HER2-enriched** presenta características tumorales asociadas a una **mayor agresividad** en comparación con el grupo **Luminal A** y **Luminal B**. En concreto, este grupo muestra un tamaño tumoral medio superior y existen diferencias estadísticamente significativas en la distribución del estadio tumoral y del grado histológico entre ambos grupos. Por tanto, los resultados sugieren una asociación entre el subtipo molecular y determinadas características relacionadas con la agresividad tumoral.
 
 Por lo tanto, es importante señalar que estas variables representan características clínicas y anatomopatológicas relacionadas con la agresividad tumoral, pero no permiten medir directamente el comportamiento biológico o el pronóstico de la enfermedad.
-
-
-
 
 
 
@@ -1144,3 +1149,33 @@ ors
 ### Conclusión
 
 **Se confirma la hipótesis**. Tanto el subtipo molecular agresivo (Basal/HER2) como un mayor tamaño y estadio avanzado reducen significativamente la supervivencia global e incrementan la mortalidad, actuando el tamaño y el estadio como los predictores independientes más robustos en el análisis multivariante.
+
+
+
+## Conclusión General
+
+
+
+## Justificación del uso de IA
+
+
+## Reproducibilidad 
+
+## Referencias bibliográficas
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
