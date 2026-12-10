@@ -399,7 +399,7 @@ Por lo tanto, es importante señalar que estas variables representan caracterís
 
 ## Hipótesis 2
 
-Receptores hormonales y expresión génica Los subtipos moleculares del cáncer de mama presentan perfiles diferenciados de receptores hormonales y expresión génica, de manera que los tumores luminales muestran positividad para receptores de estrógenos y progesterona, mientras que los HER2-enriched presentan mayor positividad para HER2.
+Los subtipos moleculares del cáncer de mama presentan perfiles diferenciados de receptores hormonales y expresión génica, de manera que los **tumores luminales** muestran positividad para receptores de estrógenos y progesterona, mientras que los **HER2-enriched** presentan mayor positividad para **HER2**.
 
 - Variables del estudio:
 
@@ -437,7 +437,7 @@ kable(
   booktabs = TRUE)
 ```
 
-### Analisis de datos
+### Analisis de las variables 
 
 ```{r seleccion-de-variables-2}
 
@@ -466,12 +466,17 @@ knitr::kable(
 
 ```
 
-### Relación entre el subtipo molecular y los receptores ER, PR y HER2:
+#### Relación entre el subtipo molecular y los receptores **ER**, **PR** y **HER2**:
 
 - Subtipo: subtipo molecular.
 - er_status: receptor de estrógenos.
 - pr_status: receptor de progesterona.
 - her2_status: receptor HER2.
+
+
+**H0**: No existe asociación estadísticamente significativa entre el subtipo molecular del cáncer de mama y el estado de los receptores de estrógenos (ER), progesterona (PR) y HER2. Ambas variables son independientes.
+
+**H1** (hipótesis alternativa): Existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de los receptores ER, PR y HER2. Ambas variables no son independientes.
 
 ```{r chi-cuadrado-receptores}
 
@@ -522,16 +527,12 @@ cat("P-valor receptor HER2:", chi_HER2$p.value, "\n")
 
 ```
 
-En todos los casos, los p-valores fueron inferiores a 0,05, por lo que se rechaza la hipótesis nula de independencia.
-Estos resultados indican que existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de cada uno de los tres receptores analizados.
+Los resultados de las tres pruebas Chi-cuadrado muestran valores p inferiores a 0,05. Por este motivo, se rechaza la **H0** y se concluye que existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de los receptores **ER**, **PR** y **HER2**. Esto indica que el estado de estos receptores está relacionado con el subtipo molecular del cáncer de mama.
 
-### Medias y medianas de expresión de los genes.
 
-Con los 4 genes que he selecionado.
-- BRCA1 - CCNE1 - ERBB2 - GATA3
+#### Calcular la media y la mediana de la expresión de los genes
 
-```{r media-mediana-genes}
-
+```{r}
 # Calcular la media y la mediana de la expresión de los genes
 
 media_genes <- Datos %>%
@@ -550,19 +551,28 @@ mediana_genes <- Datos %>%
     mediana_GATA3 = median(gata3, na.rm = TRUE)
   )
 
-# Mostrar resultados
-
 media_genes
 mediana_genes
 
 ```
 
-### Realizar la prueba tstudent para: comparar tamaño tumoral entre dos grupos
 
-Tamaño tumoral (tumor_size): es la variable cuantitativa que queremos comparar.
-Estado del receptor de estrógenos (er_status): es la variable cualitativa que divide a las pacientes en dos grupos: positivo y negativo.
+La media de expresión de **BRCA1** es aproximadamente 0, mientras que su mediana es -0,12445. En cuanto a **CCNE1**, la media también es prácticamente 0 y su mediana es -0,2812.
+
+Por otro lado, **ERBB2** presenta una media cercana a 0 y una mediana de -0,17325. Por último, **GATA3** tiene una media prácticamente igual a 0 y una mediana de 0,2722.
+
+En general, se observa que las medias de los cuatro genes son muy próximas a cero, mientras que las medianas presentan valores diferentes, lo que refleja diferencias en la distribución de la expresión de cada gen.
+
+#### Realizar la prueba tstudent para: comparar tamaño tumoral entre dos grupos
+
+Tamaño tumoral (**tumor_size**): es la variable cuantitativa que queremos comparar.
+Estado del receptor de estrógenos (**er_status**): es la variable cualitativa que divide a las pacientes en dos grupos: positivo y negativo.
 
 Es decir, estamos estudiando si el tamaño del tumor es diferente entre las pacientes con receptor de estrógenos positivo y las pacientes con receptor negativo.
+
+**H0**: No existen diferencias estadísticamente significativas en el tamaño tumoral medio entre las pacientes con receptores de estrógenos positivos y las pacientes con receptores negativos.
+
+**H1**: Existen diferencias estadísticamente significativas en el tamaño tumoral medio entre las pacientes con receptores de estrógenos positivos y las pacientes con receptores negativos.
 
 ```{r prueba-t-tamano-tumoral}
 
@@ -605,16 +615,11 @@ cat("El p-valor de la prueba t es:", p_valor)
 
 ```
 
-Como el p-value menor que 0,05 Existen diferencias estadísticamente significativas entre los grupos.
-
-### Representar diferencias de expresion.
-
-Representar gráficamente las diferencias de expresión de los genes BRCA1, CCNE1, ERBB2 y GATA3 entre los distintos subtipos moleculares de cáncer de mama.
-
+El p-valor obtenido es inferior a 0,05, se rechaza la hipótesis nula (**H0**) y se acepta la hipótesis alternativa (**H1**). Por tanto, existen diferencias estadísticamente significativas en el tamaño tumoral medio entre las pacientes con receptores de estrógenos positivos y negativos.
 
 
 ### Representación de diferencias en la expresión de cada gen. 
-Representar gráficamente las diferencias de expresión de los genes BRCA1, CCNE1, ERBB2 y GATA3 entre los distintos subtipos moleculares de cáncer de mama.
+Representar gráficamente las diferencias de expresión de los genes **BRCA1**, **CCNE1**, **ERBB2** y **GATA3** entre los distintos subtipos moleculares de cáncer de mama.
 
 
 
@@ -665,9 +670,12 @@ par(mfrow = c(1, 1))
 ```
 
 Los diagramas de cajas muestran perfiles de expresión diferenciados según el subtipo molecular.
-ERBB2 es más alto en HER2-enriched, CCNE1 en Basal y GATA3 en los subtipos luminales (LumA y LumB), con valores bajos en Basal y claudin-low.
-BRCA1 presenta diferencias más moderadas.
+**ERBB2** es más alto en **HER2-enriched**, **CCNE1** en **Basal** y **GATA3** en los **subtipos luminales (LumA y LumB)**, con valores bajos en **Basal y claudin-low.**
+**BRCA1** presenta diferencias más moderadas.
 En conjunto, los resultados apoyan que cada subtipo tiene un perfil génico propio.
+
+### Conclusión 
+Tras analizar los resultados, podemos observar que los distintos subtipos de cáncer de mama presentan diferencias tanto en los receptores hormonales como en la expresión de los genes estudiados. Los subtipos luminales destacan por la presencia de receptores hormonales, mientras que **HER2-enriched** presenta una mayor expresión de **ERBB2**. También se aprecian diferencias en genes como **CCNE1** y **GATA3**. Por tanto, podemos decir que cada subtipo molecular tiene unas características propias, lo que confirma nuestra hipótesis inicial.
 
 ## Hipótesis 3
 
