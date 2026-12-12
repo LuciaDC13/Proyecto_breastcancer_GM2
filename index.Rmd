@@ -1277,9 +1277,12 @@ Por tanto, podemos concluir que el cáncer de mama es una enfermedad heterogéne
 
 # Justificación del uso de IA
 En concreto, la hemos empleado para:
-- Diseño y presentación visual: nos ha ayudado a explorar nuevas propuestas de nombres y combinaciones de colores para los gráficos, así como a seleccionar los colores de fondo y de letra del documento HTML.
-- Personalización del HTML: hemos recurrido a la IA para establecer y ajustar el color de fondo general y los colores de los títulos, buscando conseguir una presentación más uniforme, clara y visualmente atractiva.
-- Resolución de problemas técnicos: también nos ha servido de apoyo para resolver un conflicto.
+
+- **Diseño y presentación visual:** nos ha ayudado a explorar nuevas propuestas de nombres y combinaciones de colores para los gráficos, así como a seleccionar los colores de fondo y de letra del documento HTML.
+
+- **Personalización del HTML:** hemos recurrido a la IA para establecer y ajustar el color de fondo general y los colores de los títulos, buscando conseguir una presentación más uniforme, clara y visualmente atractiva.
+
+- **Resolución de problemas técnicos:** también nos ha servido de apoyo para resolver un conflicto.
 
 ---
 
