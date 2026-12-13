@@ -479,7 +479,8 @@ ggplot(
 
 
 
-```{r fig.cap="Figura 2. Representación Boxplot de tamaño tumoral según el subtipo molecular del cáncer"}
+```{r echo=FALSE, fig.cap="Figura 2.Representación Boxplot de tamaño tumoral según el subtipo molecular del cáncer"}
+
 ggplot(
   datos_seleccionados,
   aes(x = grupo, y = tamaño_tumoral, colour = grupo)
@@ -503,13 +504,7 @@ ggplot(
 ```
 
 
-
-
-
-
-
-
-```{r fig.cap="Figura 3. Representación de la proporción de estadios avanzados según el subtipo molecular del cáncer"}
+```{r echo=FALSE, fig.cap="Figura 3. Representación de la proporción de estadios avanzados según el subtipo molecular del cáncer"}
 ggplot(datos_estadio,
        aes(x = grupo, fill = estadio_avanzado)) +
   geom_bar(position = "fill") +
