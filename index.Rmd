@@ -143,17 +143,22 @@ Datos <- Datos |>
 
 ```
 
-```{r primeras observaciones, echo=FALSE}
+```{r}
 
 library(DT)
 
 datatable(
-  head(Datos, 10),
+  Datos,
   rownames = FALSE,
-  caption = "Tabla 1. Diez primeras observaciones. Se muestran los datos de las variables seleccionadas.",
-  options = list(scrollX = TRUE)
+  caption = "Tabla 1. Observaciones del conjunto de datos.",
+  options = list(
+    pageLength = 10,                   # filas que se ven al abrir la tabla
+    lengthMenu = c(10, 25, 50, 100),   # opciones del selector "Show"
+    scrollX = TRUE
+  )
 )
 ```
+
 
 
 ---
@@ -544,18 +549,17 @@ Los subtipos moleculares del cáncer de mama presentan perfiles diferenciados de
 library(knitr)
 
 variables <- data.frame(
-  Variable = c("PAM50", "Claudin-low", "ER_status", "PR_status",
+  Variable = c("Subtipo", "ER_status", "PR_status",
                "HER2_status", "BRCA1", "CCNE1", "ERBB2", "GATA3"),
 
-  Tipo = c("Cualitativa nominal", "Cualitativa nominal",
+  Tipo = c("Cualitativa nominal",
            "Cualitativa binaria", "Cualitativa binaria",
            "Cualitativa binaria", "Cuantitativa continua",
            "Cuantitativa continua", "Cuantitativa continua",
            "Cuantitativa continua"),
 
   Descripcion = c(
-    "Clasificación molecular del tumor según PAM50.",
-    "Identificación del subtipo molecular Claudin-low.",
+    "Subtipo molecular del tumor según PAM50, incluyendo el subtipo Claudin-low.",
     "Estado del receptor de estrógeno (positivo/negativo).",
     "Estado del receptor de progesterona (positivo/negativo).",
     "Estado del receptor HER2 (positivo/negativo).",
@@ -573,8 +577,6 @@ kable(
   align = 'c',
   booktabs = TRUE)
 ```
-
-### Analisis de las variables 
 
 ```{r seleccion-de-variables-2}
 
@@ -613,56 +615,28 @@ knitr::kable(
 
 **H0**: No existe asociación estadísticamente significativa entre el subtipo molecular del cáncer de mama y el estado de los receptores de estrógenos (ER), progesterona (PR) y HER2. Ambas variables son independientes.
 
-**H1** (hipótesis alternativa): Existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de los receptores ER, PR y HER2. Ambas variables no son independientes.
+**H1**: Existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de los receptores ER, PR y HER2. Ambas variables no son independientes.
 
-```{r chi-cuadrado-receptores}
 
-# Asociación entre subtipo molecular y receptores
+```{r chi-cuadrado-receptores, echo=FALSE, results='hide'}
 
-# 1. Subtipo molecular y receptor de estrógenos
-
-tabla_ER <- table(
-  Datos$Subtipo,
-  Datos$er_status
-)
-
+tabla_ER <- table(Datos$Subtipo, Datos$er_status)
 chi_ER <- chisq.test(tabla_ER)
-chi_ER
 
-
-# 2. Subtipo molecular y receptor de progesterona
-
-tabla_PR <- table(
-  Datos$Subtipo,
-  Datos$pr_status
-)
-
+tabla_PR <- table(Datos$Subtipo, Datos$pr_status)
 chi_PR <- chisq.test(tabla_PR)
-chi_PR
 
-
-# 3. Subtipo molecular y receptor HER2
-
-tabla_HER2 <- table(
-  Datos$Subtipo,
-  Datos$her2_status
-)
-
+tabla_HER2 <- table(Datos$Subtipo, Datos$her2_status)
 chi_HER2 <- chisq.test(tabla_HER2)
 
-chi_HER2
-
 ```
 
-```{r p-valores-chi-cuadrado}
+- **Receptor de estrógenos:** p = `r signif(chi_ER$p.value, 3)`
+- **Receptor de progesterona:** p = `r signif(chi_PR$p.value, 3)`
+- **Receptor HER2:** p = `r signif(chi_HER2$p.value, 3)`
 
-cat("P-valor receptor de estrógenos:", chi_ER$p.value, "\n")
 
-cat("P-valor receptor de progesterona:", chi_PR$p.value, "\n")
 
-cat("P-valor receptor HER2:", chi_HER2$p.value, "\n")
-
-```
 
 Los resultados de las tres pruebas Chi-cuadrado muestran valores p inferiores a 0,05. Por este motivo, se rechaza la **H0** y se concluye que existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de los receptores **ER**, **PR** y **HER2**. Esto indica que el estado de estos receptores está relacionado con el subtipo molecular del cáncer de mama.
 
