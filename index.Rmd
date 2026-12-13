@@ -72,7 +72,7 @@ Comprender cómo se relacionan estas firmas de expresión génica y las mutacion
 
 <center>
 
-![Mamografía comparativa. (a)Mamografía de pecho normal, (b)Mamografía de paciente con cáncer](comparativa_mamograf.jpg)
+![Imagen 1. Mamografía comparativa: (a)Mamografía de pecho normal, (b)Mamografía de paciente con cáncer](comparativa_mamograf.jpg)
 
 </center>
 
@@ -473,7 +473,6 @@ ggplot(
       "Luminal A + Luminal B" = "skyblue"
     ))+
   labs(
-    title = "Edad al diagnóstico según grupo molecular",
     x = "Grupo molecular",
     y = "Edad al diagnóstico (años)"
   ) +
@@ -499,7 +498,6 @@ ggplot(
     )
   ) +
   labs(
-    title = "Tamaño tumoral según grupo molecular",
     x = "Grupo molecular",
     y = "Tamaño tumoral (mm)"
   ) +
@@ -515,7 +513,6 @@ ggplot(datos_estadio,
   geom_bar(position = "fill") +
   scale_y_continuous(labels = scales::percent) +
   labs(
-    title = "Proporción de estadios avanzados según grupo molecular",
     x = "Grupo molecular",
     y = "Porcentaje de pacientes",
     fill = "Estadio tumoral"
@@ -734,7 +731,7 @@ Representar gráficamente las diferencias de expresión de los genes **BRCA1**, 
 
 
 
-```{r boxplots-expresion-genes, echo=FALSE, fig.align='center', fig.width=10, fig.height=9, out.width='85%', fig.cap="Figura 4. Gráficos de diferencia de expresión en cada subtipo molecular de los genes seleccionados."}
+```{r boxplots-expresion-genes, echo=FALSE, fig.align='center', fig.width=10, fig.height=9, out.width='85%', fig.cap="Figura 4. Gráficos de diferencia de expresión en cada subtipo molecular de los genes seleccionados: (A) Expresión de BRCA1; (B) Expresión de CCNE1; (C) Expresión de ERBB2; (D) Expresión de GATA3."}
 # Expresión de ERBB2
 # Crear una ventana con cuatro gráficos
 par(mfrow = c(2, 2))
@@ -742,7 +739,7 @@ par(mfrow = c(2, 2))
 # Expresión de BRCA1
 boxplot(brca1 ~ Subtipo,
         data = Datos,
-        main = "Expresión de BRCA1",
+        main = "(A)",
         xlab = "Subtipo molecular",
         ylab = "Expresión",
         las = 2,
@@ -751,7 +748,7 @@ boxplot(brca1 ~ Subtipo,
 # Expresión de CCNE1
 boxplot(ccne1 ~ Subtipo,
         data = Datos,
-        main = "Expresión de CCNE1",
+        main = "(B)",
         xlab = "Subtipo molecular",
         ylab = "Expresión",
         las = 2,
@@ -760,7 +757,7 @@ boxplot(ccne1 ~ Subtipo,
 # Expresión de ERBB2
 boxplot(erbb2 ~ Subtipo,
         data = Datos,
-        main = "Expresión de ERBB2",
+        main = "(C)",
         xlab = "Subtipo molecular",
         ylab = "Expresión",
         las = 2,
@@ -769,7 +766,7 @@ boxplot(erbb2 ~ Subtipo,
 # Expresión de GATA3
 boxplot(gata3 ~ Subtipo,
         data = Datos,
-        main = "Expresión de GATA3",
+        main = "(D)",
         xlab = "Subtipo molecular",
         ylab = "Expresión",
         las = 2,
@@ -923,7 +920,7 @@ knitr::kable(
 
 #### Frecuencia de mutaciones en TP53
 
-```{r echo=FALSE, include=FALSE}
+```{r echo=TRUE}
 table(Datos_Hipotesis_3$tp53_mut)
 
 # frecuencias relativas, en %. Round redondea los resultados a 2 decimales. Prop.table convierte los recuentos en proporciones decimales.
@@ -937,7 +934,7 @@ round(prop.table(table(Datos_Hipotesis_3$tp53_mut))*100,2)
 
 #### Frecuencia de mutaciones en PIK3CA
 
-```{r echo=FALSE, include=FALSE}
+```{r echo=TRUE}
 table(Datos_Hipotesis_3$pik3ca_mut)
 
 round(prop.table(table(Datos_Hipotesis_3$pik3ca_mut))*100,2)
@@ -961,7 +958,7 @@ El gen PIK3CA presenta una frecuencia de mutación superior a TP53.
 
 <!-- #### Asociación entre TP53 y subtipo molecular -->
 
-```{r echo=FALSE, include=FALSE}
+```{r echo=TRUE}
 chi_tp53 <- chisq.test(tabla_tp53)
 
 chi_tp53
@@ -969,7 +966,7 @@ chi_tp53
 
 <!-- #### Asociación entre PIK3CA y subtipo molecular -->
 
-```{r echo=FALSE, include=FALSE}
+```{r echo=TRUE}
 chi_pik3ca <- chisq.test(tabla_pik3ca)
 
 chi_pik3ca
@@ -995,7 +992,7 @@ Resultados de Chi-cuadrado para ambos genes:
 
 #### Frecuencia de mutación en gen TP53
 
-```{r echo=FALSE, fig.cap="Figura 5. Comparación de porcentajes de pacientes con mutación en el gen TP53 en los diferentes subtipos."}
+```{r echo=FALSE, fig.cap="Figura 5. Comparación de porcentajes de pacientes con mutación en el gen TP53 en los diferentes subtipos moleculares."}
 
 library(ggplot2)
 library(dplyr)
@@ -1008,8 +1005,7 @@ grafico_tp53 <- subset(grafico_tp53, Mutacion == "Con_mutación")
 
 ggplot(grafico_tp53, aes(x = Subtipo, y = Porcentaje)) +
   geom_bar(stat = "identity", fill = "indianred2", width = 0.7) +
-  labs(title = "Porcentaje de pacientes con mutación TP53",
-       subtitle = "Comparación entre subtipos moleculares", 
+  labs(
        x = "Subtipo molecular",
        y = "Pacientes con mutación (%)")
 ```
@@ -1021,7 +1017,7 @@ ggplot(grafico_tp53, aes(x = Subtipo, y = Porcentaje)) +
 
 #### Frecuencia de mutación en gen PIK3CA
 
-```{r echo=FALSE, fig.cap="Figura 6. Comparación de porcentajes de pacientes con mutación en el gen PIK3CA en los diferentes subtipos."}
+```{r echo=FALSE, fig.cap="Figura 6. Comparación de porcentajes de pacientes con mutación en el gen PIK3CA en los diferentes subtipos moleculares."}
 
 library(ggplot2)
 library(dplyr)
@@ -1034,8 +1030,7 @@ grafico_pik3ca <- subset(grafico_pik3ca, Mutacion == "Con_mutación")
 
 ggplot(grafico_pik3ca, aes(x = Subtipo, y = Porcentaje)) +
   geom_bar(stat = "identity", fill = "indianred2", width = 0.7) +
-  labs(title = "Porcentaje de pacientes con mutación PIK3CA",
-       subtitle = "Comparación entre subtipos moleculares", 
+  labs(
        x = "Subtipo molecular",
        y = "Pacientes con mutación (%)")
 ```
@@ -1048,10 +1043,10 @@ ggplot(grafico_pik3ca, aes(x = Subtipo, y = Porcentaje)) +
 ### Conclusión
 
 - **TP53:** Como el valor de p en el test de Chi-cuadrado es `r ifelse(chi_tp53$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_tp53$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula (H0).
-  Por tanto, `r ifelse(chi_tp53$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de TP53 y el subtipo molecular. Se confirma la hipótesis planteada y la mayor presencia de mutación del gen TP53 en los subtipos Basal-like y Her2.
+  Por tanto, `r ifelse(chi_tp53$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de TP53 y el subtipo molecular. **Se confirma la hipótesis planteada** y la mayor presencia de mutación del gen TP53 en los subtipos Basal-like y Her2.
 
 - **PIK3CA:** Como el valor de p en el test de Chi-cuadrado es `r ifelse(chi_pik3ca$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_pik3ca$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula (H0).
-  Por tanto, `r ifelse(chi_pik3ca$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de PIK3CA y el subtipo molecular. Se confirma la hipótesis planteada y la mayor presencia de mutación del gen PIK3CA en el subtipo Luminal A, aunque sin existir esta relación en Luminal B.
+  Por tanto, `r ifelse(chi_pik3ca$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de PIK3CA y el subtipo molecular. **Se confirma la hipótesis planteada** y la mayor presencia de mutación del gen PIK3CA en el subtipo Luminal A, aunque sin existir esta relación en Luminal B.
 
 ---
 
@@ -1162,7 +1157,7 @@ knitr::kable(addmargins(tabla_estadio), caption = "Tabla 12. Estado vital según
 
 ### Representación gráfica
 
-```{r boxplots_supervivencia, fig.show="hold", out.width="50%", fig.height=6, warning=FALSE, message=FALSE, echo=FALSE, fig.cap= "Figura 7. Representación de la supervivencia en los pacientes según subtipo molecular, Basal/HER2 o Luminal, el estadio del tumor y el uso de quimioterapia."}
+```{r boxplots_supervivencia, fig.show="hold", out.width="50%", fig.height=6, warning=FALSE, message=FALSE, echo=FALSE, fig.cap= "Figura 7. Representación de la supervivencia en los pacientes según: (A) Subtipo molecular; (B) Basal/HER2 o Luminal; (C) Estadio del tumor y (D) Aplicación de quimioterapia."}
 library(ggplot2)
 
 datos_grupo <- datos_p4[!is.na(datos_p4$grupo_subtipo), ]
@@ -1174,7 +1169,7 @@ ggplot(datos_p4, aes(x = Subtipo, y = overall_survival_months, colour = Subtipo)
   geom_jitter(width = 0.2, alpha = 0.3, size = 1) +
   scale_colour_manual(values = c("darkorchid4", "darkorchid2", "deeppink3", 
                                  "coral2", "cadetblue3", "darkcyan")) +
-  labs(title = "Por subtipo molecular", x = "Subtipo PAM50", y = "Meses") +
+  labs(title = "(A)", x = "Subtipo PAM50", y = "Meses") +
   theme_minimal() +
   theme(legend.position = "none")
 
@@ -1182,7 +1177,7 @@ ggplot(datos_grupo, aes(x = grupo_subtipo, y = overall_survival_months, colour =
   geom_boxplot(alpha = 0.7, outlier.shape = NA) +
   geom_jitter(width = 0.2, alpha = 0.3, size = 1) +
   scale_colour_manual(values = c("coral2", "darkorchid4")) +
-  labs(title = "Basal/HER2 vs Luminal", x = "Grupo", y = "Meses") +
+  labs(title = "(B)", x = "Grupo", y = "Meses") +
   theme_minimal() +
   theme(legend.position = "none")
 
@@ -1190,7 +1185,7 @@ ggplot(datos_estadio, aes(x = estadio_cat, y = overall_survival_months, colour =
   geom_boxplot(alpha = 0.7, outlier.shape = NA) +
   geom_jitter(width = 0.2, alpha = 0.3, size = 1) +
   scale_colour_manual(values = c("coral2", "darkorchid4")) +
-  labs(title = "Según estadio tumoral", x = "Estadio", y = "Meses") +
+  labs(title = "(C)", x = "Estadio", y = "Meses") +
   theme_minimal() +
   theme(legend.position = "none")
 
@@ -1198,7 +1193,7 @@ ggplot(datos_quimio, aes(x = factor(chemotherapy), y = overall_survival_months, 
   geom_boxplot(alpha = 0.7, outlier.shape = NA) +
   geom_jitter(width = 0.2, alpha = 0.3, size = 1) +
   scale_colour_manual(values = c("darkorchid4", "darkcyan")) +
-  labs(title = "Según quimioterapia", x = "Quimioterapia", y = "Meses") +
+  labs(title = "(D)", x = "Quimioterapia", y = "Meses") +
   theme_minimal() +
   theme(legend.position = "none")
 ```
