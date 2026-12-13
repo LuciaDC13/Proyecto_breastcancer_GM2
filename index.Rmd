@@ -601,11 +601,12 @@ datos_seleccionados2 <- Datos %>%
 
 ```
 
-```{r tabla-datos-seleccionados-2}
 
-knitr::kable(
-  head(datos_seleccionados2),
-  caption = "Tabla 5. Desglose de categorías de las variables seleccionadas."
+```{r tabla-datos-seleccionados-2, echo=FALSE}
+
+kable(
+  head(datos_seleccionados2, 10),
+  caption = "Tabla 5. Desglose de categorías de las variables seleccionadas (diez primeros pacientes)."
 )
 
 ```
