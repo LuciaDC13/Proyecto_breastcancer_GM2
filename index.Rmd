@@ -239,11 +239,10 @@ media_edad <- mean(datos_seleccionados$edad, na.rm = TRUE)
 
 # Mediana de la edad
 mediana_edad <- median(datos_seleccionados$edad, na.rm = TRUE)
-# Mostrar resultados 
+#mostrar resultados
 media_edad
 mediana_edad
 ```
-
 
 
 
@@ -259,6 +258,7 @@ mediana_tumoral <- median(datos_seleccionados$tamaño_tumoral, na.rm = TRUE)
 #Mostrar resultados
 media_tumoral
 mediana_tumoral
+
 ```
 
 
@@ -423,11 +423,6 @@ prop.table(tabla_avanzados, margin = 1) * 100
 ```
 
 
-Realizamos chi test: 
-
-```{r}
-chisq.test(tabla_avanzados)
-```
 
 **Interpretación**
 
@@ -1271,7 +1266,7 @@ En concreto, la hemos empleado para:
 
 - **Resolución de problemas técnicos:** también nos ha servido de apoyo para resolver un conflicto.
 
-- **Comandos:** utilidad en comandos como "addmargins" en tablas, que sirve para añadir la suma total de casos por filas. 
+- **Comandos:** utilidad en comandos como "addmargins" en tablas, que sirve para añadir la suma total de casos por filas y tambien para el argumento alternative= "greater" en el t-test(con el fin de contrastar si el grupo de interes presentaba un tamaño medio mayor).
 
 ---
 
