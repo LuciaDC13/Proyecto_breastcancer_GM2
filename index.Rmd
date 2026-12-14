@@ -63,12 +63,12 @@ table th, table td {
 
 ## Contexto biológico: heterogeneidad del cáncer de mama
 
-El cáncer de mama es la **neoplasia maligna más frecuente en mujeres a nivel mundial** y presenta una elevada heterogeneidad clínica y molecular.
+El cáncer de mama es la **neoplasia maligna más frecuente en mujeres a nivel mundial** [@bray2024global] y presenta una elevada heterogeneidad clínica y molecular.
 Tradicionalmente, su clasificación y pronóstico se han basado en parámetros histopatológicos (tamaño tumoral, grado histológico y afectación ganglionar) junto con la detección inmunohistoquímica de tres receptores clave: el receptor de estrógenos (**ER**), el receptor de progesterona (**PR**) y el receptor del factor de crecimiento epidérmico humano 2 (**HER2**).
 
 Sin embargo, tumores con características clínicas aparentemente similares pueden evolucionar de forma muy distinta.
-La incorporación de análisis transcriptómicos masivos permitió establecer la clasificación intrínseca **PAM50**, que divide el cáncer de mama en subtipos moleculares diferenciados (**Luminal A**, **Luminal B**, **HER2-enriched**, **Basal-like** y **Normal-like**, ampliados posteriormente con el subtipo **Claudin-low**).
-Comprender cómo se relacionan estas firmas de expresión génica y las mutaciones somáticas con la evolución clínica de las pacientes es fundamental para avanzar hacia una oncología de precisión.
+La incorporación de análisis transcriptómicos masivos permitió establecer la clasificación intrínseca **PAM50**, que divide el cáncer de mama en subtipos moleculares diferenciados (**Luminal A**, **Luminal B**, **HER2-enriched**, **Basal-like** y **Normal-like** [@perou2000molecular; @parker2009supervised], ampliados posteriormente con el subtipo **Claudin-low** [@prat2010phenotypic]).
+Comprender cómo se relacionan estas firmas de expresión génica y las mutaciones somáticas con la evolución clínica de las pacientes es fundamental para avanzar hacia una oncología de precisión [@curtis2012genomic].
 
 <center>
 
@@ -1286,13 +1286,26 @@ En concreto, la hemos empleado para:
 
 - **Resolución de problemas técnicos:** también nos ha servido de apoyo para resolver un conflicto.
 
-- **Comandos:** utilidad en comandos como "addmargins" en tablas, que sirve para añadir la suma total de casos por filas y también para el argumento alternative= "greater" en el t-test (con el fin de contrastar si el grupo de interés presentaba un tamaño medio mayor).
+- **Consulta de sintaxis y optimización del código:** nos sirvió de apoyo para verificar argumentos específicos de funciones en R, depurar errores puntuales de ejecución y mejorar la presentación de las tablas de resultados.
 
 ---
 
 # Reproducibilidad 
+<!-- Para asegurar la reproducibilidad de los resultados es necesario conocer el sistema operativo y la versión de software y paquetes -->
+
+Con el fin de garantizar la reproducibilidad del análisis, se detalla a continuación el entorno de trabajo, el sistema operativo y las versiones exactas de R y de los paquetes empleados:
+
+<details>
+  <summary>Ver detalles técnicos de la sesión de R (`sessionInfo`)</summary>
+
+```{r sessionInfo, echo=FALSE}
+session <- sessionInfo()
+print(session)
+
+```
 
 ---
+
 
 # Referencias bibliográficas
 
