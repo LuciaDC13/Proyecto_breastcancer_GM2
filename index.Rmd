@@ -1252,15 +1252,15 @@ tabla_glm <- data.frame(
 knitr::kable(tabla_glm,row.names = FALSE,caption = "Tabla 13. Resultados del modelo de regresión logística multivariante sobre la supervivencia global.", col.names = c("Variable", "Coeficiente", "Odds Ratio (OR)", "p-valor"), align = "c")
 ```
 
-- El **tamaño tumoral** (*OR* = `r round(ors["tumor_size"], 3)`; *p* = `r format.pval(pvals_glm["tumor_size"], digits = 3)`) y el **estadio temprano** (*OR* = `r round(ors["estadio_catTemprano (I-II)"], 2)`; *p* = `r format.pval(pvals_glm["estadio_catTemprano (I-II)"], digits = 3)`) se confirman como factores pronósticos independientes altamente significativos: un mayor tamaño reduce la probabilidad de supervivencia, mientras que diagnosticar el tumor en estadio temprano la incrementa notablemente.
+- El **tamaño tumoral** (*OR* = `r round(ors["tumor_size"], 3)`; *p* = `r format.pval(pvals_glm["tumor_size"], digits = 3)`) se confirma como el predictor anatómico independiente más fuerte: a mayor tamaño, menor probabilidad de supervivencia. Por su parte, el **estadio temprano** muestra una tendencia protectora (*OR* = `r round(ors["estadio_catTemprano (I-II)"], 2)`), pero pierde significación estadística propia (*p* = `r format.pval(pvals_glm["estadio_catTemprano (I-II)"], digits = 3)`) al controlar simultáneamente por el tamaño del tumor y los tratamientos aplicados.
 
-- El **subtipo Luminal** mantiene un efecto protector marginal frente a Basal/HER2 (*OR* = `r round(ors["grupo_subtipoLuminal"], 2)`; *p* = `r format.pval(pvals_glm["grupo_subtipoLuminal"], digits = 3)`) al controlar por el resto de variables.
+- El **subtipo Luminal** mantiene un efecto protector independiente estadísticamente significativo frente a Basal/HER2 (*OR* = `r round(ors["grupo_subtipoLuminal"], 2)`; *p* = `r format.pval(pvals_glm["grupo_subtipoLuminal"], digits = 3)`) al ajustar por el resto de variables clínicas.
 
 - **Efecto de la quimioterapia**: Al ajustar por gravedad tumoral, la quimioterapia invierte su asociación y emerge como un potente factor protector (*OR* = `r round(ors["chemotherapySi"], 2)`; *p* = `r format.pval(pvals_glm["chemotherapySi"], digits = 3)`), demostrando su eficacia clínica cuando se comparan pacientes en igualdad de condiciones tumorales.
 
 ### Conclusión
 
-**Se confirma la hipótesis**. Tanto el subtipo molecular agresivo (Basal/HER2) como un mayor tamaño y estadio avanzado reducen significativamente la supervivencia global e incrementan la mortalidad, actuando el tamaño y el estadio como los predictores independientes más robustos en el análisis multivariante.
+**Se confirma la hipótesis**. Tanto el subtipo molecular agresivo (Basal/HER2) como un mayor tamaño tumoral y un estadio avanzado reducen significativamente la supervivencia global e incrementan la mortalidad en el análisis bivariante. En el modelo multivariante, el **tamaño tumoral** y el **subtipo molecular** se consolidan como los principales determinantes pronósticos independientes, mientras que la **quimioterapia** demuestra un claro efecto protector una vez corregido el sesgo de indicación clínica.
 
 ---
 
