@@ -72,11 +72,29 @@ Comprender cómo se relacionan estas firmas de expresión génica y las mutacion
 
 <center>
 
-![Imagen 1. Mamografía comparativa: (a)Mamografía de pecho normal, (b)Mamografía de paciente con cáncer](comparativa_mamograf.jpg)
+![Imagen 1. Mamografía comparativa: (a) Mamografía de pecho normal, (b) Mamografía de paciente con cáncer](comparativa_mamograf.jpg)
 
 </center>
 
-<br><br><br><br>
+<br>
+
+---
+
+# Objetivos
+
+El objetivo principal de este trabajo es analizar la heterogeneidad molecular del cáncer de mama mediante el estudio de perfiles de expresión génica, alteraciones genéticas y características clínicas de las pacientes.
+
+Como objetivos específicos se plantean:
+
+- Comparar las características tumorales entre los diferentes subtipos moleculares.
+
+- Analizar la relación entre los subtipos moleculares y el estado de los receptores hormonales HER2, ER y PR. 
+
+- Estudiar la frecuencia de mutaciones en los genes TP53 y PIK3CA según el subtipo molecular.
+
+- Evaluar la relación entre las características moleculares y clínicas del tumor y la supervivencia global de las pacientes. 
+
+De esta manera, se pretende comprender mejor las diferencias biológicas y clínicas entre los subtipos de cáncer de mama y su posible repercusión pronóstica.
 
 ---
 
@@ -1042,7 +1060,7 @@ ggplot(grafico_pik3ca, aes(x = Subtipo, y = Porcentaje)) +
   Por tanto, `r ifelse(chi_tp53$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de TP53 y el subtipo molecular. **Se confirma la hipótesis planteada** y la mayor presencia de mutación del gen TP53 en los subtipos Basal-like y Her2.
 
 - **PIK3CA:** Como el valor de p en el test de Chi-cuadrado es `r ifelse(chi_pik3ca$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_pik3ca$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula (H0).
-  Por tanto, `r ifelse(chi_pik3ca$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de PIK3CA y el subtipo molecular. **Se confirma la hipótesis planteada** y la mayor presencia de mutación del gen PIK3CA en el subtipo Luminal A, aunque sin existir esta relación en Luminal B.
+  Por tanto, `r ifelse(chi_pik3ca$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de PIK3CA y el subtipo molecular. **Se confirma parcialmente la hipótesis planteada** y la mayor presencia de mutación del gen PIK3CA en el subtipo Luminal A, pero sin existir esta relación en Luminal B.
 
 ---
 
@@ -1262,7 +1280,7 @@ En concreto, la hemos empleado para:
 
 - **Resolución de problemas técnicos:** también nos ha servido de apoyo para resolver un conflicto.
 
-- **Comandos:** utilidad en comandos como "addmargins" en tablas, que sirve para añadir la suma total de casos por filas y tambien para el argumento alternative= "greater" en el t-test(con el fin de contrastar si el grupo de interes presentaba un tamaño medio mayor).
+- **Comandos:** utilidad en comandos como "addmargins" en tablas, que sirve para añadir la suma total de casos por filas y también para el argumento alternative= "greater" en el t-test (con el fin de contrastar si el grupo de interés presentaba un tamaño medio mayor).
 
 ---
 
