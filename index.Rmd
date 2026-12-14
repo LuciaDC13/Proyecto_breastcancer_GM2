@@ -365,6 +365,12 @@ chisq.test(tabla_estadio)
 
 **Chi cuadrado para el grado histológico**
 
+**H0**: No existe asociación entre el grupo de subtipo molecular y el grado histologico.
+
+**H1**: Existe asociación entre el grupo de subtipo molecular y el grado histologico.
+
+
+
 ```{r chi-grado, echo=FALSE}
 tabla_grado <- datos_seleccionados %>%
   mutate(
