@@ -1109,7 +1109,7 @@ kable(Variables_H4,
 
 ```
 
-```{r preparacion de variables especificas para mi parte, echo=TRUE, include=FALSE}
+```{r preparacion de variables especificas para mi parte, echo=TRUE}
 
 
 datos_p4 <- Datos |> 
@@ -1228,12 +1228,12 @@ Para aislar el efecto independiente de cada variable sobre la probabilidad de su
 datos_modelo <- datos_p4 %>%
   filter(!is.na(grupo_subtipo),
          !is.na(tumor_size),
-         !is.na(tumor_stage),
+         !is.na(estadio_cat),
          !is.na(chemotherapy),
          !is.na(hormone_therapy),
          !is.na(tp53_estado))
 
-modelo_log <- glm(overall_survival ~ grupo_subtipo + tumor_size + tumor_stage + chemotherapy + hormone_therapy + tp53_estado,
+modelo_log <- glm(overall_survival ~ grupo_subtipo + tumor_size + estadio_cat + chemotherapy + hormone_therapy + tp53_estado,
                   data = datos_modelo,
                   family = binomial)
 
@@ -1242,7 +1242,7 @@ pvals_glm <- summary(modelo_log)$coefficients[, 4]
 
 tabla_glm <- data.frame(
   Variable = c("Intercepto", "Subtipo Luminal (vs. Basal/HER2)", "Tamaño tumoral (mm)",
-               "Estadio tumoral", "Quimioterapia (Sí)", "Terapia hormonal (Sí)",
+               "Estadio Temprano (vs. Avanzado)", "Quimioterapia (Sí)", "Terapia hormonal (Sí)",
                "TP53 Wild-Type (vs. Mutado)"),
   Coeficiente = round(coef(modelo_log), 3),
   OR = round(ors, 3),
@@ -1252,7 +1252,7 @@ tabla_glm <- data.frame(
 knitr::kable(tabla_glm,row.names = FALSE,caption = "Tabla 13. Resultados del modelo de regresión logística multivariante sobre la supervivencia global.", col.names = c("Variable", "Coeficiente", "Odds Ratio (OR)", "p-valor"), align = "c")
 ```
 
-- El **tamaño tumoral** (*OR* = `r round(ors["tumor_size"], 3)`; *p* = `r format.pval(pvals_glm["tumor_size"], digits = 3)`) y el **estadio** (*OR* = `r round(ors["tumor_stage"], 3)`; *p* = `r format.pval(pvals_glm["tumor_stage"], digits = 3)`) se confirman como factores de riesgo independientes altamente significativos: a mayor tamaño y estadio, menor probabilidad de supervivencia.
+- El **tamaño tumoral** (*OR* = `r round(ors["tumor_size"], 3)`; *p* = `r format.pval(pvals_glm["tumor_size"], digits = 3)`) y el **estadio temprano** (*OR* = `r round(ors["estadio_catTemprano (I-II)"], 2)`; *p* = `r format.pval(pvals_glm["estadio_catTemprano (I-II)"], digits = 3)`) se confirman como factores pronósticos independientes altamente significativos: un mayor tamaño reduce la probabilidad de supervivencia, mientras que diagnosticar el tumor en estadio temprano la incrementa notablemente.
 
 - El **subtipo Luminal** mantiene un efecto protector marginal frente a Basal/HER2 (*OR* = `r round(ors["grupo_subtipoLuminal"], 2)`; *p* = `r format.pval(pvals_glm["grupo_subtipoLuminal"], digits = 3)`) al controlar por el resto de variables.
 
