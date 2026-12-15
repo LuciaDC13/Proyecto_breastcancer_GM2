@@ -1278,13 +1278,15 @@ Por tanto, podemos concluir que el cáncer de mama es una enfermedad heterogéne
 # Justificación del uso de IA
 En concreto, la hemos empleado para:
 
-- **Diseño y presentación visual:** nos ha ayudado a explorar nuevas propuestas de nombres y combinaciones de colores para los gráficos, así como a seleccionar los colores de fondo y de letra del documento HTML.
+- **Presentación general del informe:** en cuanto a la personalización del diseño del documento en RMarkdown, la IA nos sirvió de ayuda para cambiar el color de fondo, centrar las imágenes a nuestro gusto y configurar la tipografía de títulos y subtítulos.
 
-- **Personalización del HTML:** hemos recurrido a la IA para establecer y ajustar el color de fondo general y los colores de los títulos, buscando conseguir una presentación más uniforme, clara y visualmente atractiva.
+- **Hipótesis 1:** 
 
-- **Resolución de problemas técnicos:** también nos ha servido de apoyo para resolver un conflicto.
+- **Hipótesis 2:** 
 
-- **Consulta de sintaxis y optimización del código:** nos sirvió de apoyo para verificar argumentos específicos de funciones en R, depurar errores puntuales de ejecución y mejorar la presentación de las tablas de resultados.
+- **Hipótesis 3:**
+
+- **Hipótesis 4:** se empleó la IA para tres cosas muy concretas de sintaxis: realización de tablas de contingencia con porcentajes con `prop.table()`, extraer y organizar Odds Ratios y p-valores del modelo logístico `glm` en la Tabla 13 y presentación de gráficos de la Figura 7 en forma de paneles. También me ayudé de ella para corregir posibles errores de definición de variables y redacción de código en línea. 
 
 ---
 
