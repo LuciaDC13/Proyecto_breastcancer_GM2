@@ -2,13 +2,15 @@
 title: "Perfiles de expresión genética del cáncer de mama"
 author: "Claudia Frías Cabello , María Mateos Guerra, María Pérez-Borbujo Mohedo y Lucía Domínguez Chamizo"
 date: "`r Sys.Date()`"
-output: 
+output:
   html_document:
     toc: TRUE
     toc_float: TRUE
     toc_depth: 2
     code_folding: hide
     number_sections: TRUE
+  github_document:
+    html_preview: FALSE
 bibliography: [referencias.bib, libraries.bib]
 link-citations: TRUE
 editor_options: 
