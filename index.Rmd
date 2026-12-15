@@ -453,9 +453,9 @@ En ambos contrastes utilizamos un nivel de significación de 0,05.
 El p-valor obtenido en la prueba chi-cuadrado es `r test_grado$p.value`.
 Como el p-valor es `r ifelse(test_grado$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_grado$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
 
-Por tanto , `r ifelse (test_grado$p.value  < 0.05 , "existe asociación" , "no existe asociación")` entre el subtipo molecular y el grado histológico.
+Por tanto, `r ifelse (test_grado$p.value  < 0.05 , "existe asociación" , "no existe asociación")` entre el subtipo molecular y el grado histológico.
 
-En la tabla tambien observamos que los tumores Basal_HER2 presentan mayoritariamente grado 3 , mientras que los Luminales  presentan grado 2.
+En la tabla también observamos que los tumores Basal_HER2 presentan mayoritariamente grado 3 , mientras que los Luminales  presentan grado 2.
 
 
 ### Representaciones gráficas
