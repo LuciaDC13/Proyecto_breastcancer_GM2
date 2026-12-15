@@ -379,7 +379,7 @@ prop.table(tabla_avanzados, margin = 1) * 100
 
 
 
-**Interpretación**
+- **Interpretación**
 
 Se analizó la distribución del estadio tumoral avanzado (estadios III-IV) en función del grupo molecular, agrupando los tumores en dos categorías: Basal/HER2 y Luminal.
 
@@ -398,11 +398,11 @@ test_estadio <- chisq.test(tabla_avanzados)
 test_estadio
 ```
 
-**Interpretación de los resultados:**
+- **Interpretación de los resultados:**
 
 En ambos contrastes utilizamos un nivel de significación de 0,05.
 
-**Interpretacion de la relacion entre el subtipo molecular y el estadio tumoral:**
+- **Interpretacion de la relacion entre el subtipo molecular y el estadio tumoral:**
 
 
 El p-valor obtenido en la prueba chi-cuadrado es `r test_estadio$p.value`.
@@ -444,11 +444,11 @@ test_grado
 ```
 
 
-**Interpretación de los resultados:**
+- **Interpretación de los resultados:**
 
 En ambos contrastes utilizamos un nivel de significación de 0,05.
 
-**Relacion entre el subtipo molecular y el grado histológico:**
+- **Relacion entre el subtipo molecular y el grado histológico:**
 
 El p-valor obtenido en la prueba chi-cuadrado es `r test_grado$p.value`.
 Como el p-valor es `r ifelse(test_grado$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_grado$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
