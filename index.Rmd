@@ -1280,7 +1280,7 @@ Por tanto, podemos concluir que el cáncer de mama es una enfermedad heterogéne
 # Justificación del uso de IA
 En concreto, la hemos empleado para:
 
-- **Presentación general del informe:** en cuanto a la personalización del diseño del documento en RMarkdown, la IA nos sirvió de ayuda para cambiar el color de fondo, centrar las imágenes a nuestro gusto y configurar la tipografía de títulos y subtítulos.
+- **Presentación general del informe:** en cuanto a la personalización del diseño del documento en RMarkdown, la IA nos sirvió de ayuda para cambiar el color de fondo, centrar las imágenes a nuestro gusto, configurar la tipografía de títulos y subtítulos y, en algunos casos, para mejorar la presentación de tablas.
 
 - **Hipótesis 1:** 
 
@@ -1288,7 +1288,7 @@ En concreto, la hemos empleado para:
 `par(mfrow = c(2, 2))`
 - **Hipótesis 3:** se empleó la IA para añadir una columna de sumatorio de datos en las tablas de contingencia con `addmargins` y contar y eliminar valores perdidos (NA) con `colSums` y `na.omit`. 
 
-- **Hipótesis 4:** se empleó la IA para tres cosas muy concretas de sintaxis: realización de tablas de contingencia con porcentajes con `prop.table()`, extraer y organizar Odds Ratios y p-valores del modelo logístico `glm` en la Tabla 13 y presentación de gráficos de la Figura 7 en forma de paneles. También me ayudé de ella para corregir posibles errores de definición de variables y redacción de código en línea. 
+- **Hipótesis 4:** se empleó la IA para la realización de tablas de contingencia con porcentajes con `prop.table()`, extraer y organizar Odds Ratios y p-valores del modelo logístico `glm` en la Tabla 13 y presentación de gráficos de la Figura 7 en forma de paneles. También me ayudé de ella para corregir posibles errores de definición de variables y redacción de código en línea. 
 
 ---
 
