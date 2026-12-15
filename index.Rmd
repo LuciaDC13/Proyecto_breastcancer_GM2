@@ -2,13 +2,15 @@
 title: "Perfiles de expresión genética del cáncer de mama"
 author: "Claudia Frías Cabello , María Mateos Guerra, María Pérez-Borbujo Mohedo y Lucía Domínguez Chamizo"
 date: "`r Sys.Date()`"
-output: 
+output:
   html_document:
     toc: TRUE
     toc_float: TRUE
     toc_depth: 2
     code_folding: hide
     number_sections: TRUE
+  github_document:
+    html_preview: FALSE
 bibliography: [referencias.bib, libraries.bib]
 link-citations: TRUE
 editor_options: 
@@ -338,81 +340,7 @@ El grupo Basal-like + HER2-enriched presenta un tamaño tumoral medio superior a
 
 **H1**: Existe asociación entre el grupo de subtipo molecular y el estadio tumoral.
 
-```{r chi-estadio, echo=FALSE}
-library(dplyr)
-
-tabla_estadio <- datos_seleccionados %>%
-  mutate(
-    grupo_comparacion = ifelse(
-      subtipo_molecular %in% c("Basal", "Her2"),
-      "Basal_HER2",
-      "Luminal"
-    )
-  ) %>%
-  select(grupo_comparacion, estadio_tumoral) %>%
-  filter(!is.na(estadio_tumoral)) %>%
-  table()
-
-tabla_estadio
-
-```
-
-Ahora realizamos el contraste:
-
-```{r test-estadio, echo=FALSE}
-chisq.test(tabla_estadio)
-```
-
-**Chi cuadrado para el grado histológico**
-
-**H0**: No existe asociación entre el grupo de subtipo molecular y el grado histologico.
-
-**H1**: Existe asociación entre el grupo de subtipo molecular y el grado histologico.
-
-
-
-```{r chi-grado, echo=FALSE}
-tabla_grado <- datos_seleccionados %>%
-  mutate(
-    grupo_comparacion = ifelse(
-      subtipo_molecular %in% c("Basal", "Her2"),
-      "Basal_HER2",
-      "Luminal"
-    )
-  ) %>%
-  select(grupo_comparacion, grado_histologico) %>%
-  filter(!is.na(grado_histologico)) %>%
-  table()
-
-tabla_grado
-```
-
-```{r}
-test_estadio <- chisq.test(tabla_estadio)
-test_grado <- chisq.test(tabla_grado)
-```
-
-
-**Interpretación de los resultados:**
-
-En ambos contrastes utilizamos un nivel de significación de 0,05.
-
-**Relacion entre el subtipo molecular y el estadio tumoral:**
-
-
-El p-valor obtenido en la prueba chi-cuadrado es `r test_estadio$p.value`.
-Como el p-valor es `r ifelse(test_estadio$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_estadio$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
-
-Por tanto , `r ifelse (test_estadio$p.value  < 0.05 , "existe asociación" , "no existen asociación")` entre el subtipo molecular y el estadio tumoral.
-
-**Relacion entre el subtipo molecular y el grado histológico:**
-
-El p-valor obtenido en la prueba chi-cuadrado es `r test_grado$p.value`.
-Como el p-valor es `r ifelse(test_grado$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_grado$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
-
-Por tanto , `r ifelse (test_grado$p.value  < 0.05 , "existe asociación" , "no existe asociación")` entre el subtipo molecular y el grado histológico.
-
-**Asociación entre el subtipo molecular y el estadio tumoral avanzado**
+**Estadio tumoral avanzado y no avanzado segun el subtipo molecular**
 
 
 ```{r}
@@ -440,11 +368,14 @@ tabla_avanzados
 ```
 
 
-Porcentajes por grupo:
+
+
+Porcentajes de pacientes con estadio tumoral avanzado y no avanzado segun el subtipo molecular:
 
 ```{r}
 prop.table(tabla_avanzados, margin = 1) * 100
 ```
+
 
 
 
@@ -458,6 +389,73 @@ Esta diferencia resultó estadísticamente significativa, lo que indica la exist
 
 Por tanto, se observa una mayor proporción de estadios tumorales avanzados en el grupo Basal/HER2 en comparación con el grupo Luminal. Con estos datos podemos respaldar parcialmente nuestra hipótesis de investigación.En concreto, la mayor proporción de estadios avanzados observada en el grupo Basal/HER2 es compatible con un comportamiento tumoral más agresivo, dado que los estadios más avanzados reflejan una mayor extensión de la enfermedad.
 
+
+
+Ahora realizamos el contraste:
+
+```{r test-estadio, echo=TRUE}
+test_estadio <- chisq.test(tabla_avanzados)
+test_estadio
+```
+
+**Interpretación de los resultados:**
+
+En ambos contrastes utilizamos un nivel de significación de 0,05.
+
+**Interpretacion de la relacion entre el subtipo molecular y el estadio tumoral:**
+
+
+El p-valor obtenido en la prueba chi-cuadrado es `r test_estadio$p.value`.
+Como el p-valor es `r ifelse(test_estadio$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_estadio$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
+
+Por tanto , `r ifelse (test_estadio$p.value  < 0.05 , "existe asociación" , "no existen asociación")` entre el subtipo molecular y el estadio tumoral.
+
+
+
+
+**Chi cuadrado para el grado histológico**
+
+**H0**: No existe asociación entre el grupo de subtipo molecular y el grado histologico.
+
+**H1**: Existe asociación entre el grupo de subtipo molecular y el grado histologico.
+
+
+
+```{r chi-grado, echo=FALSE}
+tabla_grado <- datos_seleccionados %>%
+  mutate(
+    grupo_comparacion = ifelse(
+      subtipo_molecular %in% c("Basal", "Her2"),
+      "Basal_HER2",
+      "Luminal"
+    )
+  ) %>%
+  select(grupo_comparacion, grado_histologico) %>%
+  filter(!is.na(grado_histologico)) %>%
+  table()
+
+tabla_grado
+```
+
+```{r}
+test_avanzados <- chisq.test(tabla_avanzados)
+test_grado <- chisq.test(tabla_grado)
+test_grado
+```
+
+
+**Interpretación de los resultados:**
+
+En ambos contrastes utilizamos un nivel de significación de 0,05.
+
+**Relacion entre el subtipo molecular y el grado histológico:**
+
+El p-valor obtenido en la prueba chi-cuadrado es `r test_grado$p.value`.
+Como el p-valor es `r ifelse(test_grado$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_grado$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
+
+Por tanto , `r ifelse (test_grado$p.value  < 0.05 , "existe asociación" , "no existe asociación")` entre el subtipo molecular y el grado histológico.
+
+En la tabla tambien observamos que los tumores Basal_HER2 presentan mayoritariamente grado 3 , mientras que los Luminales  presentan grado 2.
 
 
 ### Representación gráfica
