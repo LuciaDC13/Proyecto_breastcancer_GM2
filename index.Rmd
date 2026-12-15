@@ -251,7 +251,7 @@ kable(
 
 ### Análisis de las variables
 
-#### Cálculo de la media y la mediana
+#### Cálculo de la media y la mediana:
 
 ```{r medias}
 # Media de la edad
@@ -285,28 +285,28 @@ mediana_tumoral
 
 La muestra está formada por `r nrow(datos_seleccionados)` pacientes.
 
-**Interpretación de los resultados de las medias y medianas:**
+- **Interpretación de los resultados de las medias y medianas:**
 
 La edad media de las pacientes es de 61,92 años, mientras que la mediana es de 62,84 años.Estos resultados indican que la edad de las pacientes se sitúa, de forma general, en torno a los 62 años.
 
 En cuanto al tamaño tumoral, se obtiene una media de 26,39 y una mediana de 23.
 La media del tamaño tumoral es ligeramente superior a la mediana, lo que podría indicar cierta asimetría hacia valores más elevados, posiblemente debido a la presencia de algunos tumores de mayor tamaño.
 
-#### T-Test:
+#### Prueba T-Test:
 
-Variables que empleamos para el T-test son el tamaño_tumoral (variable cuantitativa) y los subtipos moleculares : 
+Variables que empleamos para el T-test son el tamaño_tumoral (variable cuantitativa) y los subtipos moleculares: 
 
 - Grupo 1: Basal + HER2.
 - Grupo 2: Luminal A + Luminal B. 
 
 
-Queremos comprobar si el tamaño medio de los tumores es diferente entre ambos grupos.
+Queremos comprobar si el tamaño medio de los tumores es mayor en el grupo Basal + HER2 que en el grupo Luminal.
 
 Hipótesis estadísticas:
 
-**H0**: No existen diferencias en el tamaño tumoral medio entre los grupos.
+**H0**: El tamaño tumoral medio del grupo Basal/HER2 es menor o igual que el del grupo Luminal.
 
-**H1**: Existen diferencias en el tamaño tumoral medio entre ambos grupos.
+**H1**: El tamaño tumoral medio del grupo Basal/HER2 es mayor que el del grupo Luminal.
 
 ```{r echo=FALSE}
 test_tumoral <- t.test(
@@ -318,23 +318,26 @@ test_tumoral <- t.test(
   data = datos_seleccionados,
   alternative = "greater"
 )
+test_tumoral
 ```
 
+- **Interpretacion de los resultados de la prueba T-test**
 
 
-El p-valor obtenido en la prueba t es `r test_tumoral$p.value`.
-Como el p-valor es `r ifelse(test_tumoral$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_tumoral$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
+El p-valor obtenido en la prueba t es menor que 0,001.
+Como el p-valor es `r ifelse(test_tumoral$p.value < 0.05, "menor", "mayor")` que 0,05, `r ifelse(test_tumoral$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula.
 
-Por tanto , `r ifelse (test_tumoral$p.value  < 0.05 , "existen diferencias estadisticamente significativas" , "no existen diferencias significativas")` en el tamaño tumoral medio entre ambos grupos.
-El grupo Basal-like + HER2-enriched presenta un tamaño tumoral medio superior al grupo Luminal A + Luminal B.
+Por tanto, `r ifelse(test_tumoral$p.value < 0.05, "el tamaño tumoral medio del grupo Basal-like + HER2-enriched es significativamente mayor que el del grupo Luminal A + Luminal B.", "no hay evidencia de que el tamaño tumoral medio sea mayor en el grupo Basal-like + HER2-enriched.")`
 
-#### Chi-cuadrado
+#### Prueba Chi-cuadrado:
 
 **Chi-cuadrado para el estadio tumoral**
 
 - Grupo 1: Basal-like + HER2-enriched.
 
 - Grupo 2: Luminal A + Luminal B
+
+Hipótesis estadísticas:
 
 **H0**: No existe asociación entre el grupo de subtipo molecular y el estadio tumoral.
 
@@ -398,13 +401,10 @@ test_estadio <- chisq.test(tabla_avanzados)
 test_estadio
 ```
 
-- **Interpretación de los resultados:**
-
-En ambos contrastes utilizamos un nivel de significación de 0,05.
 
 - **Interpretacion de la relacion entre el subtipo molecular y el estadio tumoral:**
 
-
+En ambos contrastes utilizamos un nivel de significación de 0,05.
 El p-valor obtenido en la prueba chi-cuadrado es `r test_estadio$p.value`.
 Como el p-valor es `r ifelse(test_estadio$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_estadio$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
 
@@ -414,6 +414,8 @@ Por tanto , `r ifelse (test_estadio$p.value  < 0.05 , "existe asociación" , "no
 
 
 **Chi cuadrado para el grado histológico**
+
+Hipótesis estadísticas:
 
 **H0**: No existe asociación entre el grupo de subtipo molecular y el grado histologico.
 
@@ -444,12 +446,10 @@ test_grado
 ```
 
 
-- **Interpretación de los resultados:**
+
+- **Interpretacion de la relacion entre el subtipo molecular y el grado histológico:**
 
 En ambos contrastes utilizamos un nivel de significación de 0,05.
-
-- **Relacion entre el subtipo molecular y el grado histológico:**
-
 El p-valor obtenido en la prueba chi-cuadrado es `r test_grado$p.value`.
 Como el p-valor es `r ifelse(test_grado$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_grado$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
 
@@ -458,7 +458,7 @@ Por tanto , `r ifelse (test_grado$p.value  < 0.05 , "existe asociación" , "no e
 En la tabla tambien observamos que los tumores Basal_HER2 presentan mayoritariamente grado 3 , mientras que los Luminales  presentan grado 2.
 
 
-### Representación gráfica
+### Representaciones gráficas
 
 ```{r echo=FALSE, fig.align='center'}
 library(ggplot2)
@@ -1282,7 +1282,7 @@ En concreto, la hemos empleado para:
 
 - **Presentación general del informe:** en cuanto a la personalización del diseño del documento en RMarkdown, la IA nos sirvió de ayuda para cambiar el color de fondo, centrar las imágenes a nuestro gusto, configurar la tipografía de títulos y subtítulos y, en algunos casos, para mejorar la presentación de tablas.
 
-- **Hipótesis 1:** 
+- **Hipótesis 1:** Usamos la IA para saber que alternative = "greater" permite hacer un contraste unilateral: nuestra hipótesis plantea que el tamaño tumoral es MAYOR en Basal/HER2, no solo distinto.Tambien nos ayudó a usar prop.table(margin = 1) * 100 para obtener los porcentajes de estadio avanzado y no avanzado dentro de cada grupo molecular.
 
 - **Hipótesis 2:** se empleó la IA para realizar la gráfica de la representación de diferencias en la expresión de cada gen, en concreto para crear una ventana con cuatro gráficos
 `par(mfrow = c(2, 2))`
