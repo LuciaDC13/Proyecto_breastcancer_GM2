@@ -1022,10 +1022,11 @@ colnames(grafico_tp53) <- c("Subtipo", "Mutacion", "Porcentaje")
 grafico_tp53 <- subset(grafico_tp53, Mutacion == "Con_mutación")
 
 ggplot(grafico_tp53, aes(x = Subtipo, y = Porcentaje)) +
-  geom_bar(stat = "identity", fill = "indianred2", width = 0.7) +
+  geom_bar(stat = "identity", fill = "indianred2", width = 0.7, color = "indianred4") +
   labs(
        x = "Subtipo molecular",
-       y = "Pacientes con mutación (%)")
+       y = "Pacientes con mutación (%)") +
+  theme_minimal(base_size = 10)
 ```
 
 
@@ -1047,10 +1048,11 @@ colnames(grafico_pik3ca) <- c("Subtipo", "Mutacion", "Porcentaje")
 grafico_pik3ca <- subset(grafico_pik3ca, Mutacion == "Con_mutación")
 
 ggplot(grafico_pik3ca, aes(x = Subtipo, y = Porcentaje)) +
-  geom_bar(stat = "identity", fill = "indianred2", width = 0.7) +
+  geom_bar(stat = "identity", fill = "indianred2", width = 0.7, color = "indianred4") +
   labs(
        x = "Subtipo molecular",
-       y = "Pacientes con mutación (%)")
+       y = "Pacientes con mutación (%)") +
+  theme_minimal(base_size = 10)
 ```
 
 
@@ -1284,7 +1286,7 @@ En concreto, la hemos empleado para:
 
 - **Hipótesis 2:** se empleó la IA para realizar la gráfica de la representación de diferencias en la expresión de cada gen, en concreto para crear una ventana con cuatro gráficos
 `par(mfrow = c(2, 2))`
-- **Hipótesis 3:**
+- **Hipótesis 3:** se empleó la IA para añadir una columna de sumatorio de datos en las tablas de contingencia con `addmargins` y contar y eliminar valores perdidos (NA) con `colSums` y `na.omit`. 
 
 - **Hipótesis 4:** se empleó la IA para tres cosas muy concretas de sintaxis: realización de tablas de contingencia con porcentajes con `prop.table()`, extraer y organizar Odds Ratios y p-valores del modelo logístico `glm` en la Tabla 13 y presentación de gráficos de la Figura 7 en forma de paneles. También me ayudé de ella para corregir posibles errores de definición de variables y redacción de código en línea. 
 
