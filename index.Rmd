@@ -304,9 +304,9 @@ Queremos comprobar si el tamaño medio de los tumores es mayor en el grupo Basal
 
 Hipótesis estadísticas:
 
-**H0**: El tamaño tumoral medio del grupo Basal/HER2 es menor o igual que el del grupo Luminal.
+**$H_0$**: El tamaño tumoral medio del grupo Basal/HER2 es menor o igual que el del grupo Luminal.
 
-**H1**: El tamaño tumoral medio del grupo Basal/HER2 es mayor que el del grupo Luminal.
+**$H_1$**: El tamaño tumoral medio del grupo Basal/HER2 es mayor que el del grupo Luminal.
 
 ```{r echo=FALSE}
 test_tumoral <- t.test(
@@ -339,9 +339,9 @@ Por tanto, `r ifelse(test_tumoral$p.value < 0.05, "el tamaño tumoral medio del 
 
 Hipótesis estadísticas:
 
-**H0**: No existe asociación entre el grupo de subtipo molecular y el estadio tumoral.
+**$H_0$**: No existe asociación entre el grupo de subtipo molecular y el estadio tumoral.
 
-**H1**: Existe asociación entre el grupo de subtipo molecular y el estadio tumoral.
+**$H_1$**: Existe asociación entre el grupo de subtipo molecular y el estadio tumoral.
 
 **Estadio tumoral avanzado y no avanzado segun el subtipo molecular**
 
@@ -417,9 +417,9 @@ Por tanto , `r ifelse (test_estadio$p.value  < 0.05 , "existe asociación" , "no
 
 Hipótesis estadísticas:
 
-**H0**: No existe asociación entre el grupo de subtipo molecular y el grado histologico.
+**$H_0$**: No existe asociación entre el grupo de subtipo molecular y el grado histologico.
 
-**H1**: Existe asociación entre el grupo de subtipo molecular y el grado histologico.
+**$H_1$**: Existe asociación entre el grupo de subtipo molecular y el grado histologico.
 
 
 
@@ -628,9 +628,9 @@ kable(
 - her2_status: receptor HER2.
 
 
-**H0**: No existe asociación estadísticamente significativa entre el subtipo molecular del cáncer de mama y el estado de los receptores de estrógenos (ER), progesterona (PR) y HER2. Ambas variables son independientes.
+**$H_0$**: No existe asociación estadísticamente significativa entre el subtipo molecular del cáncer de mama y el estado de los receptores de estrógenos (ER), progesterona (PR) y HER2. Ambas variables son independientes.
 
-**H1**: Existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de los receptores ER, PR y HER2. Ambas variables no son independientes.
+**$H_1$**: Existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de los receptores ER, PR y HER2. Ambas variables no son independientes.
 
 
 ```{r chi-cuadrado-receptores, echo=FALSE, results='hide'}
@@ -653,7 +653,7 @@ chi_HER2 <- chisq.test(tabla_HER2)
 
 
 
-Los resultados de las tres pruebas Chi-cuadrado muestran valores p inferiores a 0,05. Por este motivo, se rechaza la **H0** y se concluye que existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de los receptores **ER**, **PR** y **HER2**. Esto indica que el estado de estos receptores está relacionado con el subtipo molecular del cáncer de mama.
+Los resultados de las tres pruebas Chi-cuadrado muestran valores p inferiores a 0,05. Por este motivo, se rechaza la **$H_0$** y se concluye que existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de los receptores **ER**, **PR** y **HER2**. Esto indica que el estado de estos receptores está relacionado con el subtipo molecular del cáncer de mama.
 
 
 #### Calcular la media y la mediana de la expresión de los genes
@@ -696,9 +696,9 @@ Estado del receptor de estrógenos (**er_status**): es la variable cualitativa q
 
 Es decir, estamos estudiando si el tamaño del tumor es diferente entre las pacientes con receptor de estrógenos positivo y las pacientes con receptor negativo.
 
-**H0**: No existen diferencias estadísticamente significativas en el tamaño tumoral medio entre las pacientes con receptores de estrógenos positivos y las pacientes con receptores negativos.
+**$H_0$**: No existen diferencias estadísticamente significativas en el tamaño tumoral medio entre las pacientes con receptores de estrógenos positivos y las pacientes con receptores negativos.
 
-**H1**: Existen diferencias estadísticamente significativas en el tamaño tumoral medio entre las pacientes con receptores de estrógenos positivos y las pacientes con receptores negativos.
+**$H_1$**: Existen diferencias estadísticamente significativas en el tamaño tumoral medio entre las pacientes con receptores de estrógenos positivos y las pacientes con receptores negativos.
 
 ```{r prueba-t-tamano-tumoral}
 
@@ -741,7 +741,7 @@ cat("El p-valor de la prueba t es:", p_valor)
 
 ```
 
-El p-valor obtenido es inferior a 0,05, se rechaza la hipótesis nula (**H0**) y se acepta la hipótesis alternativa (**H1**). Por tanto, existen diferencias estadísticamente significativas en el tamaño tumoral medio entre las pacientes con receptores de estrógenos positivos y negativos.
+El p-valor obtenido es inferior a 0,05, se rechaza la hipótesis nula (**$H_0$**) y se acepta la hipótesis alternativa (**$H_1$**). Por tanto, existen diferencias estadísticamente significativas en el tamaño tumoral medio entre las pacientes con receptores de estrógenos positivos y negativos.
 
 
 ### Representación de diferencias en la expresión de cada gen. 
@@ -807,9 +807,9 @@ Tras analizar los resultados, podemos observar que los distintos subtipos de cá
 
 [La frecuencia de mutaciones en **TP53** y **PIK3CA** varía según el subtipo molecular del cáncer de mama: las mutaciones en TP53 son más frecuentes en los tumores **Basal-like** y **HER2-enriched**, mientras que las mutaciones en PIK3CA predominan en los subtipos **Luminal A** y **Luminal B**.]{style="font-size:15px"}
 
-- **Hipótesis nula (H0)**: no existe asociación entre la presencia de mutaciones en TP53 o PIK3CA y el subtipo molecular del cáncer de mama.
+- **Hipótesis nula ($H_0$)**: no existe asociación entre la presencia de mutaciones en TP53 o PIK3CA y el subtipo molecular del cáncer de mama.
 
-- **Hipótesis alternativa (H1)**: existe asociación entre la presencia de mutaciones en TP53 o PIK3CA y el subtipo molecular del cáncer de mama.
+- **Hipótesis alternativa ($H_1$)**: existe asociación entre la presencia de mutaciones en TP53 o PIK3CA y el subtipo molecular del cáncer de mama.
 
 
 <!-- Cambio el nombre de una de mis variables -->
@@ -1062,10 +1062,10 @@ ggplot(grafico_pik3ca, aes(x = Subtipo, y = Porcentaje)) +
 
 ### Conclusión
 
-- **TP53:** Como el valor de p en el test de Chi-cuadrado es `r ifelse(chi_tp53$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_tp53$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula (H0).
+- **TP53:** Como el valor de p en el test de Chi-cuadrado es `r ifelse(chi_tp53$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_tp53$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula ($H_0$).
   Por tanto, `r ifelse(chi_tp53$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de TP53 y el subtipo molecular. **Se confirma la hipótesis planteada** y la mayor presencia de mutación del gen TP53 en los subtipos Basal-like y Her2.
 
-- **PIK3CA:** Como el valor de p en el test de Chi-cuadrado es `r ifelse(chi_pik3ca$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_pik3ca$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula (H0).
+- **PIK3CA:** Como el valor de p en el test de Chi-cuadrado es `r ifelse(chi_pik3ca$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_pik3ca$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula ($H_0$).
   Por tanto, `r ifelse(chi_pik3ca$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de PIK3CA y el subtipo molecular. **Se confirma parcialmente la hipótesis planteada** y la mayor presencia de mutación del gen PIK3CA en el subtipo Luminal A, pero sin existir esta relación en Luminal B.
 
 ---
@@ -1281,6 +1281,8 @@ Por tanto, podemos concluir que el cáncer de mama es una enfermedad heterogéne
 En concreto, la hemos empleado para:
 
 - **Presentación general del informe:** en cuanto a la personalización del diseño del documento en RMarkdown, la IA nos sirvió de ayuda para cambiar el color de fondo, centrar las imágenes a nuestro gusto, configurar la tipografía de títulos y subtítulos y, en algunos casos, para mejorar la presentación de tablas.
+
+- **Resolución de conflictos**: nos ha sido de gran utilidad para la resolución de los diferentes conflictos que han ido apareciendo.
 
 - **Hipótesis 1:** Usamos la IA para saber que alternative = "greater" permite hacer un contraste unilateral: nuestra hipótesis plantea que el tamaño tumoral es MAYOR en Basal/HER2, no solo distinto.Tambien nos ayudó a usar prop.table(margin = 1) * 100 para obtener los porcentajes de estadio avanzado y no avanzado dentro de cada grupo molecular.
 
