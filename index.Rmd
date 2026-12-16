@@ -298,9 +298,9 @@ La edad media de las pacientes es de 61,92 años, mientras que la mediana es de 
 En cuanto al tamaño tumoral, se obtiene una media de 26,39 y una mediana de 23.
 La media del tamaño tumoral es ligeramente superior a la mediana, lo que podría indicar cierta asimetría hacia valores más elevados, posiblemente debido a la presencia de algunos tumores de mayor tamaño.
 
-#### Prueba T-Test:
+#### Prueba $t$-test:
 
-Variables que empleamos para el T-test son el tamaño_tumoral (variable cuantitativa) y los subtipos moleculares: 
+Variables que empleamos para el $t$-test son el tamaño tumoral (variable cuantitativa) y los subtipos moleculares: 
 
 - Grupo 1: Basal + HER2.
 - Grupo 2: Luminal A + Luminal B. 
@@ -327,17 +327,17 @@ test_tumoral <- t.test(
 test_tumoral
 ```
 
-- **Interpretacion de los resultados de la prueba T-test**
+- **Interpretacion de los resultados de la prueba $t$-test**
 
 
-El p-valor obtenido en la prueba t es menor que 0,001.
-Como el p-valor es `r ifelse(test_tumoral$p.value < 0.05, "menor", "mayor")` que 0,05, `r ifelse(test_tumoral$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula.
+El $p$-valor obtenido en la prueba t es menor que 0,001.
+Como el $p$-valor es `r ifelse(test_tumoral$p.value < 0.05, "menor", "mayor")` que 0,05, `r ifelse(test_tumoral$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula.
 
 Por tanto, `r ifelse(test_tumoral$p.value < 0.05, "el tamaño tumoral medio del grupo Basal-like + HER2-enriched es significativamente mayor que el del grupo Luminal A + Luminal B.", "no hay evidencia de que el tamaño tumoral medio sea mayor en el grupo Basal-like + HER2-enriched.")`
 
-#### Prueba Chi-cuadrado:
+#### Prueba $\chi^2$:
 
-**Chi-cuadrado para el estadio tumoral**
+**$\chi^2$ para el estadio tumoral**
 
 - Grupo 1: Basal-like + HER2-enriched.
 
@@ -411,15 +411,15 @@ test_estadio
 - **Interpretacion de la relacion entre el subtipo molecular y el estadio tumoral:**
 
 En ambos contrastes utilizamos un nivel de significación de 0,05.
-El p-valor obtenido en la prueba chi-cuadrado es `r test_estadio$p.value`.
-Como el p-valor es `r ifelse(test_estadio$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_estadio$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
+El $p$-valor obtenido en la prueba $\chi^2$ es `r test_estadio$p.value`.
+Como el $p$-valor es `r ifelse(test_estadio$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_estadio$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
 
 Por tanto , `r ifelse (test_estadio$p.value  < 0.05 , "existe asociación" , "no existen asociación")` entre el subtipo molecular y el estadio tumoral.
 
 
 
 
-**Chi cuadrado para el grado histológico**
+**$\chi^2$ para el grado histológico**
 
 Hipótesis estadísticas:
 
@@ -456,8 +456,8 @@ test_grado
 - **Interpretacion de la relacion entre el subtipo molecular y el grado histológico:**
 
 En ambos contrastes utilizamos un nivel de significación de 0,05.
-El p-valor obtenido en la prueba chi-cuadrado es `r test_grado$p.value`.
-Como el p-valor es `r ifelse(test_grado$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_grado$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
+El$p$-valor obtenido en la prueba $\chi^2$ es `r test_grado$p.value`.
+Como el $p$-valor es `r ifelse(test_grado$p.value < 0.05 , "menor" , "mayor")` que 0,05 `r ifelse(test_grado$p.value < 0.05 , "se rechaza", "no se rechaza")` la hipotesis nula.
 
 Por tanto, `r ifelse (test_grado$p.value  < 0.05 , "existe asociación" , "no existe asociación")` entre el subtipo molecular y el grado histológico.
 
@@ -659,7 +659,7 @@ chi_HER2 <- chisq.test(tabla_HER2)
 
 
 
-Los resultados de las tres pruebas Chi-cuadrado muestran valores p inferiores a 0,05. Por este motivo, se rechaza la **$H_0$** y se concluye que existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de los receptores **ER**, **PR** y **HER2**. Esto indica que el estado de estos receptores está relacionado con el subtipo molecular del cáncer de mama.
+Los resultados de las tres pruebas $\chi^2$ muestran $p$-valores inferiores a 0,05. Por este motivo, se rechaza la **$H_0$** y se concluye que existe una asociación estadísticamente significativa entre el subtipo molecular y el estado de los receptores **ER**, **PR** y **HER2**. Esto indica que el estado de estos receptores está relacionado con el subtipo molecular del cáncer de mama.
 
 
 #### Calcular la media y la mediana de la expresión de los genes
@@ -751,7 +751,7 @@ cat("El p-valor de la prueba t es:", p_valor)
 
 ```
 
-El p-valor obtenido es inferior a 0,05, se rechaza la hipótesis nula (**$H_0$**) y se acepta la hipótesis alternativa (**$H_1$**). Por tanto, existen diferencias estadísticamente significativas en el tamaño tumoral medio entre las pacientes con receptores de estrógenos positivos y negativos.
+El $p$-valor obtenido es inferior a 0,05, se rechaza la hipótesis nula (**$H_0$**) y se acepta la hipótesis alternativa (**$H_1$**). Por tanto, existen diferencias estadísticamente significativas en el tamaño tumoral medio entre las pacientes con receptores de estrógenos positivos y negativos.
 
 
 ### Representación de diferencias en la expresión de cada gen. 
@@ -980,7 +980,7 @@ El gen PIK3CA presenta una frecuencia de mutación superior a TP53.
 
 <br>
 
-### Análisis estadístico: Chi-cuadrado
+### Análisis estadístico: $\chi^2$
 
 <!-- Usamos el test de Chi-cuadrado porque las variables cuya relación vamos a estudiar son ambas cualitativas. -->
 
@@ -1002,14 +1002,14 @@ chi_pik3ca
 
 <!-- #### Conclusión del análisis estadístico -->
 
-Se ha aplicado la prueba de chi-cuadrado en esta hipótesis porque las variables cuya relación vamos a estudiar son cualitativas. 
+Se ha aplicado la prueba de $\chi^2$ en esta hipótesis porque las variables cuya relación vamos a estudiar son cualitativas. 
 
 
-Resultados de Chi-cuadrado para ambos genes:
+Resultados de $\chi^2$ para ambos genes:
 
-- **TP53:** el p valor obtenido es **`r chi_tp53$p.value`**.
+- **TP53:** el $p$-valor obtenido es **`r chi_tp53$p.value`**.
  
-- **PIK3CA:** el p-valor obtenido es **`r chi_pik3ca$p.value`**.
+- **PIK3CA:** el $p$-valor obtenido es **`r chi_pik3ca$p.value`**.
  
 
 <br> 
@@ -1072,10 +1072,10 @@ ggplot(grafico_pik3ca, aes(x = Subtipo, y = Porcentaje)) +
 
 ### Conclusión
 
-- **TP53:** Como el valor de p en el test de Chi-cuadrado es `r ifelse(chi_tp53$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_tp53$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula ($H_0$).
+- **TP53:** Como el $p$-valor en el test de $\chi^2$ es `r ifelse(chi_tp53$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_tp53$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula ($H_0$).
   Por tanto, `r ifelse(chi_tp53$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de TP53 y el subtipo molecular. **Se confirma la hipótesis planteada** y la mayor presencia de mutación del gen TP53 en los subtipos Basal-like y Her2.
 
-- **PIK3CA:** Como el valor de p en el test de Chi-cuadrado es `r ifelse(chi_pik3ca$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_pik3ca$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula ($H_0$).
+- **PIK3CA:** Como el $p$-valor en el test de $\chi^2$ es `r ifelse(chi_pik3ca$p.value < 0.05, "menor", "mayor o igual")` que 0,05, `r ifelse(chi_pik3ca$p.value < 0.05, "se rechaza", "no se rechaza")` la hipótesis nula ($H_0$).
   Por tanto, `r ifelse(chi_pik3ca$p.value < 0.05, "existe", "no existe")` una asociación estadísticamente significativa entre las mutaciones de PIK3CA y el subtipo molecular. **Se confirma parcialmente la hipótesis planteada** y la mayor presencia de mutación del gen PIK3CA en el subtipo Luminal A, pero sin existir esta relación en Luminal B.
 
 ---
@@ -1161,10 +1161,10 @@ chi_tamano <- chisq.test(tabla_tamano)
 
 ### Análisis bivariante de supervivencia y mortalidad
 
-Para contrastar la hipótesis, se evaluó en primer lugar la diferencia en los meses de supervivencia global (*overall survival months*) mediante pruebas t de Welch, complementadas con pruebas $\chi^2$ de Pearson sobre el estado vital (*overall survival*), usando un nivel de significación de **0,05**:
+Para contrastar la hipótesis, se evaluó en primer lugar la diferencia en los meses de supervivencia global (*overall survival months*) mediante pruebas $t$-test, complementadas con pruebas $\chi^2$ de Pearson sobre el estado vital (*overall survival*), usando un nivel de significación de **0,05**:
 
 - **Subtipo molecular:** Las pacientes del grupo Basal/HER2 presentan una supervivencia media significativamente **menor** que las Luminales (`r round(t_subtipo$estimate[1], 2)` frente a `r round(t_subtipo$estimate[2], 2)` meses; $t =$ `r round(t_subtipo$statistic, 2)`, $p =$ `r format.pval(t_subtipo$p.value, digits = 3)`).
-  Como el p-valor es `r ifelse(t_subtipo$p.value < 0.05, "menor", "mayor")` que 0,05, `r ifelse(t_subtipo$p.value < 0.05, "se rechaza", "no se rechaza")` $H_0$.
+  Como el $p$-valor es `r ifelse(t_subtipo$p.value < 0.05, "menor", "mayor")` que 0,05, `r ifelse(t_subtipo$p.value < 0.05, "se rechaza", "no se rechaza")` $H_0$.
   Asimismo, existe una mayor proporción de fallecimientos en Basal/HER2 (`r round(prop.table(tabla_subtipo, 1)["Basal/HER2", "Fallecida"]*100, 1)` % frente a `r round(prop.table(tabla_subtipo, 1)["Luminal", "Fallecida"]*100, 1)` %; $\chi^2 =$ `r round(chi_subtipo$statistic, 2)`, $p =$ `r format.pval(chi_subtipo$p.value, digits = 3)`).
   Al desglosar todos los subtipos PAM50 ($\chi^2 =$ `r round(chi_todos$statistic, 2)`, $p =$ `r format.pval(chi_todos$p.value, digits = 3)`), el subtipo **HER2-enriched** muestra la **mayor mortalidad** (`r round(prop.table(tabla_todos, 1)["Her2", "Fallecida"]*100, 1)` %).
 
@@ -1302,7 +1302,7 @@ En concreto, la hemos empleado para:
 `par(mfrow = c(2, 2))`
 - **Hipótesis 3:** se empleó la IA para añadir una columna de sumatorio de datos en las tablas de contingencia con `addmargins` y contar y eliminar valores perdidos (NA) con `colSums` y `na.omit`. 
 
-- **Hipótesis 4:** se empleó la IA para la realización de tablas de contingencia con porcentajes con `prop.table()`, extraer y organizar Odds Ratios y p-valores del modelo logístico `glm` en la Tabla 13 y presentación de gráficos de la Figura 7 en forma de paneles. También me ayudé de ella para corregir posibles errores de definición de variables y redacción de código en línea. 
+- **Hipótesis 4:** se empleó la IA para la realización de tablas de contingencia con porcentajes con `prop.table()`, extraer y organizar Odds Ratios y $p$-valores del modelo logístico `glm` en la Tabla 13 y presentación de gráficos de la Figura 7 en forma de paneles. También me ayudé de ella para corregir posibles errores de definición de variables y redacción de código en línea. 
 
 
 ---
