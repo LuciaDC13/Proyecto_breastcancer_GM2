@@ -12,9 +12,9 @@ The dataset used in this project was obtained from Kaggle:
 - Database license: Open Database License (ODbL) v1.0
 - Database contents license: Database Contents License (DbCL) v1.0
 
-  The original dataset isdistributed under the Open Data Commons licensing framework.
+The original dataset isdistributed under the Open Data Commons licensing framework.
 
-  See the full license texts:
+See the full license texts:
 
   - [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
   - [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/)
