@@ -974,7 +974,7 @@ round(prop.table(table(Datos_Hipotesis_3$pik3ca_mut))*100,2)
 - `r sum(Datos_Hipotesis_3$pik3ca_mut == "Con_mutación")` pacientes presentaron mutación de este gen, un `r round(prop.table(table(Datos_Hipotesis_3$pik3ca_mut))*100,2)["Con_mutación"]` % del total de pacientes.
 
 
-```
+``` {verbatim}
 El gen PIK3CA presenta una frecuencia de mutación superior a TP53.
 ``` 
 
@@ -1290,11 +1290,13 @@ Por tanto, podemos concluir que el cáncer de mama es una enfermedad heterogéne
 # Justificación del uso de IA
 En concreto, la hemos empleado para:
 
-- **Presentación general del informe:** en cuanto a la personalización del diseño del documento en RMarkdown, la IA nos sirvió de ayuda para cambiar el color de fondo, centrar las imágenes a nuestro gusto, configurar la tipografía de títulos y subtítulos y, en algunos casos, para mejorar la presentación de tablas. Tambíen se empleó para la realización del documento de la licencia. 
+- **Licencia:** recurrimos a la IA para identificar cómo incluir la licencia correspondiente a nuestro dataset en el repositorio, ya que no aparecía como una opción seleccionable en el desplegable de licencias.
+
+- **Presentación general del informe:** en cuanto a la personalización del diseño del documento en RMarkdown, la IA nos sirvió de ayuda para cambiar el color de fondo, centrar las imágenes a nuestro gusto, configurar la tipografía de títulos y subtítulos y, en algunos casos, para mejorar la presentación de tablas. También se empleó para la realización del documento de la licencia. 
 
 - **Resolución de conflictos**: nos ha sido de gran utilidad para la resolución de los diferentes conflictos que han ido apareciendo.
 
-- **Hipótesis 1:** Usamos la IA para saber que alternative = "greater" permite hacer un contraste unilateral: nuestra hipótesis plantea que el tamaño tumoral es MAYOR en Basal/HER2, no solo distinto.Tambien nos ayudó a usar prop.table(margin = 1) * 100 para obtener los porcentajes de estadio avanzado y no avanzado dentro de cada grupo molecular.
+- **Hipótesis 1:** Usamos la IA para saber que alternative = "greater" permite hacer un contraste unilateral: nuestra hipótesis plantea que el tamaño tumoral es MAYOR en Basal/HER2, no solo distinto. También nos ayudó a usar prop.table(margin = 1) * 100 para obtener los porcentajes de estadio avanzado y no avanzado dentro de cada grupo molecular.
 
 - **Hipótesis 2:** se empleó la IA para realizar la gráfica de la representación de diferencias en la expresión de cada gen, en concreto para crear una ventana con cuatro gráficos
 `par(mfrow = c(2, 2))`
