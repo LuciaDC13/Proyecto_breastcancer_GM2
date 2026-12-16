@@ -251,7 +251,13 @@ kable(
 
 ### Análisis de las variables
 
-#### Cálculo de la media y la mediana:
+#### Cálculo de la media y la mediana: 
+
+
+```{verbatim}
+Para calcular las medias y medianas usamos las funciónes `mean()` y `median()`
+```
+
 
 ```{r medias}
 # Media de la edad
@@ -657,6 +663,10 @@ Los resultados de las tres pruebas Chi-cuadrado muestran valores p inferiores a 
 
 
 #### Calcular la media y la mediana de la expresión de los genes
+
+```{verbatim}
+Para calcular las medias y medianas usamos las funciónes `mean()` y `median()`
+```
 
 ```{r}
 # Calcular la media y la mediana de la expresión de los genes
